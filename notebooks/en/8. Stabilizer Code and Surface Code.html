@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>stabilizer-code-and-surface-code – Quantum Information &amp; Computing</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-f507c7d0488cb7630e20aad62ad8c2aa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>window.MathJax = {loader: {load: ['[tex]/boldsymbol']},tex: {packages: {'[+]': ['boldsymbol']}}};</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar docked">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/en/1. Principles of Quantum Computation.html">Chapters</a></li><li class="breadcrumb-item"><a href="../../notebooks/en/8. Stabilizer Code and Surface Code.html">8. Stabilizer Code and Surface Code</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">English</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index_en.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">English</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">한국어</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/0. Table of Contents.ipynb" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Table of Contents</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapters</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/1. Principles of Quantum Computation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Principles of Quantum Computation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/2. Quantum Parallelism and Initial Algorithms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Quantum Parallelism and Initial Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/3. Quantum Fourier Transform and Phase Estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Quantum Fourier Transform and Phase Estimation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/4. Shor's prime factorization algorithm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Shor’s Prime Factorization Algorithm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/5. Grover's search algorithm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Grover’s Search Algorithm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/6. Foundations and Modeling of Quantum Errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Foundations and Modeling of Quantum Errors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/7. Quantum Error Correction Code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Quantum Error Correction Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/8. Stabilizer Code and Surface Code.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">8. Stabilizer Code and Surface Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/9. Conditions for Quantum Hardware.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. Conditions for Quantum Hardware</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/10. Major Qubit Platforms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10. Major Qubit Platforms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/Appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#chapter-8.-stabilizer-code-and-surface-code" id="toc-chapter-8.-stabilizer-code-and-surface-code" class="nav-link active" data-scroll-target="#chapter-8.-stabilizer-code-and-surface-code">Chapter 8. Stabilizer Code and Surface Code</a>
+  <ul class="collapse">
+  <li><a href="#fundamental-concepts" id="toc-fundamental-concepts" class="nav-link" data-scroll-target="#fundamental-concepts">1. Fundamental Concepts</a></li>
+  <li><a href="#symbols-and-key-relations" id="toc-symbols-and-key-relations" class="nav-link" data-scroll-target="#symbols-and-key-relations">2. Symbols and Key Relations</a></li>
+  <li><a href="#easy-examples-examples-with-deeper-insight" id="toc-easy-examples-examples-with-deeper-insight" class="nav-link" data-scroll-target="#easy-examples-examples-with-deeper-insight">3. Easy Examples (Examples with Deeper Insight)</a></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">4. Practice Problems</a></li>
+  <li><a href="#explanation" id="toc-explanation" class="nav-link" data-scroll-target="#explanation">5. Explanation</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/en/1. Principles of Quantum Computation.html">Chapters</a></li><li class="breadcrumb-item"><a href="../../notebooks/en/8. Stabilizer Code and Surface Code.html">8. Stabilizer Code and Surface Code</a></li></ol></nav></header>
+
+
+
+
+<hr style="border-top: 3px double #333;">
+<section id="chapter-8.-stabilizer-code-and-surface-code" class="level1">
+<h1>Chapter 8. Stabilizer Code and Surface Code</h1>
+<p>In Chapter 7, we saw methods to manually design logical <span class="math inline">\(|0\rangle_L\)</span> and <span class="math inline">\(|1\rangle_L\)</span> states, such as in the 3-qubit code or the 9-qubit Shor code. However, this is a very clever but <em>ad-hoc</em> approach. To handle millions of qubits, we need a general mathematical framework that allows us to <strong>systematically design, analyze, and classify</strong> codes.</p>
+<p>That is exactly the <strong>Stabilizer Formalism</strong>. This powerful theory defines the ‘code space’ as a space “stabilized by specific operators,” and it clearly explains the error detection principle through commutation/anticommutation relations.</p>
+<p>In this chapter, we will learn this stabilizer formalism and examine how the <strong>Surface Code</strong>, currently the most promising candidate for quantum computer architecture, operates within this formalism.</p>
+<hr>
+<section id="fundamental-concepts" class="level3">
+<h3 class="anchored" data-anchor-id="fundamental-concepts">1. Fundamental Concepts</h3>
+<ul>
+<li><p><strong>Pauli Group (<span class="math inline">\(G_n\)</span>)</strong>: The ‘alphabet’ of all <span class="math inline">\(X, Y, Z\)</span> errors that can act on an <span class="math inline">\(n\)</span>-qubit system. It refers to the set of <span class="math inline">\(n\)</span>-qubit Pauli operators (including <span class="math inline">\(\pm 1, \pm i\)</span> phases).</p></li>
+<li><p><strong>Stabilizer Group (<span class="math inline">\(S\)</span>)</strong>: A set of ‘measurement tools’ defining the code space. <span class="math inline">\(S\)</span> is a subgroup of the Pauli group <span class="math inline">\(G_n\)</span>, and satisfies the following two conditions:</p>
+<ol type="1">
+<li><strong>Abelian</strong>: All operators <span class="math inline">\(M_i, M_j\)</span> in <span class="math inline">\(S\)</span> commute with each other. (<span class="math inline">\([M_i, M_j] = 0\)</span>)</li>
+<li><strong>Non-triviality</strong>: Does not include <span class="math inline">\(-I\)</span> (global phase -1).</li>
+</ol></li>
+<li><p><strong>Code Space (<span class="math inline">\(V_S\)</span>)</strong>: A subspace consisting of state vectors that have <strong>eigenvalue +1</strong> for all operators <span class="math inline">\(M\)</span> in the stabilizer group <span class="math inline">\(S\)</span>. In other words, the space ‘stabilized’ by <span class="math inline">\(S\)</span>. <span class="math display">\[V_S = \{ |\psi\rangle \mid M |\psi\rangle = (+1) |\psi\rangle \quad \forall M \in S \}\]</span> This <span class="math inline">\(V_S\)</span> is precisely the error-protected space where our ‘logical 0’ and ‘logical 1’ reside.</p></li>
+<li><p><strong>Stabilizer Generators</strong>: Instead of dealing with the entire large group <span class="math inline">\(S\)</span>, it suffices to have a minimal set of independent operators <span class="math inline">\(\langle M_1, M_2, \dots, M_g \rangle\)</span> that generate <span class="math inline">\(S\)</span>.</p>
+<ul>
+<li>The <span class="math inline">\(M_1 = Z_1 Z_2, M_2 = Z_2 Z_3\)</span> learned in Chapter 7 were the ‘generators’ of the 3-qubit code.</li>
+</ul></li>
+<li><p><strong>Error Detection</strong>: The core of the stabilizer formalism.</p></li>
+<li><p>Some error <span class="math inline">\(E\)</span> has occurred, resulting in the state <span class="math inline">\(|\psi'\rangle = E |\psi\rangle_L\)</span>.</p>
+<ul>
+<li><p>Measure the stabilizer <span class="math inline">\(M_i\)</span>.</p></li>
+<li><p>If <span class="math inline">\(E\)</span> commutes with <span class="math inline">\(M_i\)</span> (<span class="math inline">\(EM_i = M_i E\)</span>): <span class="math inline">\(M_i |\psi'\rangle = M_i E |\psi\rangle_L = E M_i |\psi\rangle_L = E (+1) |\psi\rangle_L = +|\psi'\rangle\)</span>. (eigenvalue +1, error detection <strong>failed</strong>)</p></li>
+<li><p>If <span class="math inline">\(E\)</span> anti-commutes with <span class="math inline">\(M_i\)</span> (<span class="math inline">\(EM_i = -M_i E\)</span>): <span class="math inline">\(M_i |\psi'\rangle = M_i E |\psi\rangle_L = -E M_i |\psi\rangle_L = -E (+1) |\psi\rangle_L = -|\psi'\rangle\)</span>. (eigenvalue -1, error detection <strong>success!</strong>)</p></li>
+<li><p><strong>Conclusion</strong>: The error <span class="math inline">\(E\)</span> must anti-commute with at least one stabilizer generator to be detected.</p></li>
+<li><p><strong>Code Parameters <span class="math inline">\([[n, k, d]]\)</span></strong>: The code is classified by three numbers.</p>
+<ul>
+<li><span class="math inline">\(n\)</span>: Total number of physical qubits.</li>
+<li><span class="math inline">\(k\)</span>: Number of encoded logical qubits. (<span class="math inline">\(k = n - g\)</span>, <span class="math inline">\(g\)</span> is the number of generators)</li>
+<li><span class="math inline">\(d\)</span>: Code <strong>Distance</strong>. The weight (i.e., number of qubits acted upon) of the smallest logical operator that is undetectable/uncorrectable (i.e., commutes with all stabilizers). When <span class="math inline">\(d=2t+1\)</span>, <span class="math inline">\(t\)</span> errors can be corrected.</li>
+</ul></li>
+<li><p><strong>Surface Code</strong>: The most practical example of a stabilizer code. Place qubits on a 2D grid and create stabilizer generators using only <strong>nearest neighbor (local)</strong> qubits.</p>
+<ul>
+<li><strong>Advantages</strong>: 1) Easy to implement on real chips (2D), 2) Only local operations are needed for error detection, 3) If the error rate is below a certain threshold, increasing the code size exponentially reduces the logical error rate. 🏆</li>
+</ul></li>
+</ul></li>
+</ul>
+<hr>
+</section>
+<section id="symbols-and-key-relations" class="level3">
+<h3 class="anchored" data-anchor-id="symbols-and-key-relations">2. Symbols and Key Relations</h3>
+<ul>
+<li><strong>Pauli Group (Generators)</strong>: <span class="math inline">\(G_n = \langle X_1, \dots, X_n, Z_1, \dots, Z_n \rangle\)</span> (excluding identity)</li>
+<li><strong>Stabilizer Group (Generators)</strong>: <span class="math inline">\(S = \langle M_1, \dots, M_g \rangle\)</span> (where <span class="math inline">\(g=n-k\)</span>)</li>
+<li><strong>Code Space (<span class="math inline">\(V_S\)</span>)</strong>: <span class="math inline">\(M_i |\psi\rangle_L = |\psi\rangle_L\)</span></li>
+<li><strong>Error Detection Condition</strong>: <span class="math inline">\(E \in G_n\)</span>. <span class="math inline">\([E, M_i] \neq 0\)</span> (i.e., anti-commute)</li>
+<li><strong>Error Non-Detection Condition (Logical Error)</strong>: <span class="math inline">\(E \in C(S) \setminus S\)</span>.
+<ul>
+<li><span class="math inline">\(C(S)\)</span> is the set of all operators that commute with <span class="math inline">\(S\)</span> (Centralizer).</li>
+<li><span class="math inline">\(C(S) \setminus S\)</span> refers to operators <span class="math inline">\(E\)</span> that commute with all stabilizers (<span class="math inline">\([E, M_i]=0\)</span>) but are not elements of the stabilizer group itself (<span class="math inline">\(E \notin S\)</span>). These are exactly the <strong>logical operators (<span class="math inline">\(\bar{X}, \bar{Z}\)</span>)</strong>.</li>
+</ul></li>
+<li><strong>Distance <span class="math inline">\(d\)</span></strong>: <span class="math inline">\(d = \min \{ \text{weight}(E) \mid E \in C(S) \setminus S \}\)</span></li>
+</ul>
+<hr>
+</section>
+<section id="easy-examples-examples-with-deeper-insight" class="level3">
+<h3 class="anchored" data-anchor-id="easy-examples-examples-with-deeper-insight">3. Easy Examples (Examples with Deeper Insight)</h3>
+<section id="example-1-3-qubit-bit-flip-code-chapter-7-review" class="level4">
+<h4 class="anchored" data-anchor-id="example-1-3-qubit-bit-flip-code-chapter-7-review">Example 1: 3-Qubit Bit Flip Code (Chapter 7 Review)</h4>
+<ul>
+<li><strong>Parameters</strong>: <span class="math inline">\(n=3\)</span> physical qubits.
+<ul>
+<li><strong>Generators</strong>: (Total <span class="math inline">\(g=2\)</span>)
+<ul>
+<li><span class="math inline">\(M_1 = Z_1 Z_2 \otimes I_3\)</span></li>
+<li><span class="math inline">\(M_2 = I_1 \otimes Z_2 Z_3\)</span></li>
+</ul></li>
+<li><strong>Number of Logical Qubits <span class="math inline">\(k\)</span></strong>: <span class="math inline">\(k = n - g = 3 - 2 = 1\)</span> qubit.</li>
+<li><strong>Code Space <span class="math inline">\(V_S\)</span></strong>: <span class="math inline">\(Z_1 Z_2 |\psi\rangle = |\psi\rangle\)</span> and <span class="math inline">\(Z_2 Z_3 |\psi\rangle = |\psi\rangle\)</span> must be satisfied.
+<ul>
+<li><span class="math inline">\(|000\rangle\)</span>: <span class="math inline">\((+1)|000\rangle, (+1)|000\rangle\)</span>. (OK)</li>
+<li><span class="math inline">\(|111\rangle\)</span>: <span class="math inline">\((+1)|111\rangle, (+1)|111\rangle\)</span>. (OK)</li>
+<li><span class="math inline">\(|100\rangle\)</span>: <span class="math inline">\(Z_1 Z_2 |100\rangle = (-1)|100\rangle\)</span>. (Excluded)</li>
+<li>Code space <span class="math inline">\(V_S = \text{span}\{ |000\rangle, |111\rangle \}\)</span>. Matches exactly with <span class="math inline">\(|0\rangle_L, |1\rangle_L\)</span> in Chapter 7.</li>
+</ul></li>
+<li><strong>Error Detection</strong>: <span class="math inline">\(E = X_1\)</span> (bit flip on the first qubit)
+<ul>
+<li><span class="math inline">\([M_1, E]\)</span>? <span class="math inline">\(\to [Z_1 Z_2, X_1] = Z_1[Z_2, X_1] + [Z_1, X_1]Z_2 = 0 + (-2Z_1 X_1)Z_2 \neq 0\)</span>. (Anticommutator)</li>
+<li><span class="math inline">\([M_2, E]\)</span>? <span class="math inline">\(\to [Z_2 Z_3, X_1] = 0\)</span>. (Commutator)</li>
+<li><strong>Syndrome</strong>: <span class="math inline">\(M_1\)</span> is -1, <span class="math inline">\(M_2\)</span> is +1. Same as the (1, 0) syndrome in Chapter 7.</li>
+</ul></li>
+</ul></li>
+</ul>
+</section>
+<section id="example-2-5-qubit-perfect-code-5-1-3" class="level4">
+<h4 class="anchored" data-anchor-id="example-2-5-qubit-perfect-code-5-1-3">Example 2: 5-qubit “Perfect” Code <span class="math inline">\([[5, 1, 3]]\)</span></h4>
+<ul>
+<li><p><strong>Parameters</strong>: <span class="math inline">\(n=5\)</span>, <span class="math inline">\(g=4\)</span> <span class="math inline">\(\implies k=1\)</span>.</p></li>
+<li><p><strong>Generators</strong>: <span class="math inline">\(M_1=XZZXI, M_2=IXZZX, M_3=XIXZZ, M_4=ZIXIXZ\)</span> (cyclic)</p></li>
+<li><p><strong>Distance <span class="math inline">\(d\)</span></strong>:</p>
+<ul>
+<li><strong>Logical Z</strong>: <span class="math inline">\(\bar{Z} = ZZZZZ\)</span>. (Commutates with all <span class="math inline">\(M_i\)</span>, weight=5)</li>
+<li><strong>Logical X</strong>: <span class="math inline">\(\bar{X} = XXXXX\)</span>. (Commutates with all <span class="math inline">\(M_i\)</span>, weight=5)</li>
+</ul></li>
+<li><p><strong>💡 Detailed Explanation (10 Errors, 10 Syndromes)</strong></p>
+<blockquote class="blockquote">
+<p>This code can correct 1-qubit errors (<span class="math inline">\(d=3 \to t=1\)</span>).</p>
+</blockquote>
+<blockquote class="blockquote">
+<ul>
+<li>Single-qubit errors are <span class="math inline">\(X_1, Y_1, Z_1, \dots, Z_5\)</span>, totaling <span class="math inline">\(3 \times n = 15\)</span>.</li>
+<li><span class="math inline">\(g=4\)</span> generators can produce <span class="math inline">\(2^4 = 16\)</span> syndrome combinations. (No error (1) + errors (15))</li>
+<li><span class="math inline">\(E=X_1\)</span> <span class="math inline">\(\to\)</span> Anticommutator with <span class="math inline">\(M_1, M_4\)</span> <span class="math inline">\(\to\)</span> Syndrome (1,0,0,1)</li>
+<li><span class="math inline">\(E=Z_1\)</span> <span class="math inline">\(\to\)</span> Anticommutator with <span class="math inline">\(M_2, M_3\)</span> <span class="math inline">\(\to\)</span> Syndrome (0,1,1,0)</li>
+<li><span class="math inline">\(E=Y_1\)</span> <span class="math inline">\(\to\)</span> Anticommutator with <span class="math inline">\(M_1, M_2, M_3, M_4\)</span> <span class="math inline">\(\to\)</span> Syndrome (1,1,1,1)</li>
+</ul>
+</blockquote>
+<blockquote class="blockquote">
+<p>All 15 single-qubit errors produce 15 different <strong>unique syndromes</strong>. Therefore, by looking at the syndrome alone, you can accurately diagnose “Ah, there was a Y error on qubit 1” and recover with <span class="math inline">\(Y_1^\dagger\)</span>. Since 15 errors are perfectly distinguished by 15 symptoms, it is called a ‘perfect’ code.</p>
+</blockquote></li>
+</ul>
+</section>
+<section id="example-3-surface-code---9-1-3-simplified" class="level4">
+<h4 class="anchored" data-anchor-id="example-3-surface-code---9-1-3-simplified">Example 3: Surface Code - [[9, 1, 3]] (Simplified)</h4>
+<ul>
+<li><p><strong>Scenario</strong>: Place qubits on a <span class="math inline">\(3 \times 3\)</span> grid. (Actually, <span class="math inline">\(n=13\)</span> qubit <span class="math inline">\([[13, 1, 3]]\)</span> is more standard, but <span class="math inline">\(n=9\)</span> is used for conceptual explanation)</p></li>
+<li><p><strong>Qubits</strong>: Place 9 qubits at nodes (1-9)</p></li>
+<li><p><strong>Stabilizer Generators (<span class="math inline">\(g=n-k=9-1=8\)</span>)</strong>:</p></li>
+<li><p><strong>Face (Plaquette) Stabilizer (<span class="math inline">\(Z\)</span>)</strong>: 4 faces. <span class="math inline">\(M_1=Z_1 Z_2 Z_4 Z_5\)</span>, <span class="math inline">\(M_2=Z_2 Z_3 Z_5 Z_6\)</span>, …</p>
+<ul>
+<li><p><strong>Vertex Stabilizer (<span class="math inline">\(X\)</span>)</strong>: 4 internal vertices. <span class="math inline">\(M_5=X_1 X_2 X_4 X_5\)</span> … (faces and vertices can be defined differently. Here, the toric code is simplified)</p></li>
+<li><p><strong>💡 Detailed Explanation (Error Detection: Anyons)</strong></p>
+<blockquote class="blockquote">
+<ol type="1">
+<li><strong>No error</strong>: All faces (<span class="math inline">\(Z\)</span>) and vertices (<span class="math inline">\(X\)</span>) have eigenvalues +1. “Vacuum state”.</li>
+<li><strong><span class="math inline">\(X_5\)</span> error occurs</strong> (an <span class="math inline">\(X\)</span> error on the 5th qubit in the center):
+<ul>
+<li><span class="math inline">\(X_5\)</span> commutes with the <span class="math inline">\(X\)</span> stabilizer (vertex). (<span class="math inline">\([X_5, X_i X_j X_k X_5] = 0\)</span>)</li>
+<li><span class="math inline">\(X_5\)</span> anticommutes with the <span class="math inline">\(Z\)</span> stabilizer (face).</li>
+<li><span class="math inline">\(X_5\)</span> belongs to all 4 faces (<span class="math inline">\(M_1, M_2, M_3, M_4\)</span>).</li>
+<li><strong>Syndrome</strong>: The eigenvalues of <span class="math inline">\(M_1, M_2, M_3, M_4\)</span> all change to -1! Four faces have ‘defects’ (anyons).</li>
+</ul></li>
+<li><strong><span class="math inline">\(Z_5\)</span> error occurs</strong>:
+<ul>
+<li><span class="math inline">\(Z_5\)</span> commutes with the <span class="math inline">\(Z\)</span> stabilizer.</li>
+<li><span class="math inline">\(Z_5\)</span> anticommutes with the <span class="math inline">\(X\)</span> stabilizer that includes itself.</li>
+<li><strong>Syndrome</strong>: Four vertices (<span class="math inline">\(X\)</span> stabilizers) have defects.</li>
+</ul></li>
+<li><strong>Error Chain (Error Chain)</strong>: <span class="math inline">\(E = Z_4 Z_5\)</span> (a <span class="math inline">\(Z\)</span> error on qubits 4 and 5)
+<ul>
+<li><span class="math inline">\(Z_4 Z_5\)</span> commutes with <span class="math inline">\(X_1 X_2 X_4 X_5\)</span> (includes 4, 5) and <span class="math inline">\(X_4 X_5 X_7 X_8\)</span> (includes 4, 5) (Z meets X twice)</li>
+<li><span class="math inline">\(Z_4 Z_5\)</span> anticommutes with <span class="math inline">\(X\)</span> stabilizers <span class="math inline">\(X_1 X_4 X_2 X_5\)</span> and <span class="math inline">\(X_2 X_3 X_5 X_6\)</span>…</li>
+<li><em>(Correction)</em> The <span class="math inline">\(Z_4 Z_5\)</span> error only changes the stabilizers at the <strong>endpoints</strong> of the error chain (-1), while the stabilizers in the middle commute with Z twice (+1).</li>
+<li><strong>Syndrome</strong>: We do not see the error itself (<span class="math inline">\(Z_4, Z_5\)</span>), but only the two ‘defects’ that appear at the endpoints of the error chain.</li>
+</ul></li>
+<li><strong>Logical error</strong>: <span class="math inline">\(E = Z_1 Z_4 Z_7\)</span> (a <span class="math inline">\(Z\)</span> error chain connecting 1-4-7)
+<ul>
+<li>This chain connects one end of the lattice to the opposite end. Since the ‘endpoints’ are outside the lattice, it commutes with all internal <span class="math inline">\(X\)</span> stabilizers.</li>
+<li>The syndrome is (0, 0, …, 0). <strong>The error is not detected.</strong></li>
+<li>This is exactly the <span class="math inline">\(\bar{Z}\)</span> logical operator. The code distance <span class="math inline">\(d\)</span> is the length of the shortest logical operator (in this case 3). <span class="math inline">\(\implies [[9, 1, 3]]\)</span> code.</li>
+</ul></li>
+</ol>
+</blockquote></li>
+</ul></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="practice-problems" class="level3">
+<h3 class="anchored" data-anchor-id="practice-problems">4. Practice Problems</h3>
+<ol type="1">
+<li><strong><span class="math inline">\([n, k, d]\)</span> parameters</strong>: What are the stabilizer generators of the 3-qubit <strong>phase flip code</strong> (<span class="math inline">\(|+++\rangle, |---\rangle\)</span>) in Chapter 7, and what are the <span class="math inline">\([[n, k, d]]\)</span> parameters?</li>
+<li><strong>Stabilizer commutation</strong>: Check whether <span class="math inline">\(M_1=XZZXI\)</span> and <span class="math inline">\(M_2=IXZZX\)</span> of the 5-qubit code commute with each other (<span class="math inline">\([M_1, M_2]=0\)</span>). (Hint: <span class="math inline">\(XZ = -ZX, ZZ=I, XX=I\)</span>)</li>
+<li><strong>Distance</strong>: The 9-qubit Shor code (<span class="math inline">\([[9, 1, 3]]\)</span>) can correct <span class="math inline">\(t\)</span> number of errors. What is <span class="math inline">\(t\)</span>?</li>
+<li><strong>Surface Code Syndrome</strong>: In the <span class="math inline">\(3 \times 3\)</span> surface code (Example 3), an <span class="math inline">\(X_2\)</span> error (X error on the 2nd qubit) has occurred. Predict which type of stabilizer (X or Z) and how many will have -1 eigenvalues.</li>
+</ol>
+<hr>
+</section>
+<section id="explanation" class="level3">
+<h3 class="anchored" data-anchor-id="explanation">5. Explanation</h3>
+<ol type="1">
+<li>In Example 2 of Chapter 7, the phase flip code measured syndromes using <span class="math inline">\(X_1 X_2\)</span> and <span class="math inline">\(X_2 X_3\)</span>.
+<ul>
+<li>Generators: <span class="math inline">\(M_1 = X_1 X_2\)</span>, <span class="math inline">\(M_2 = X_2 X_3\)</span>.</li>
+<li><span class="math inline">\(n=3, g=2 \implies k=n-g=1\)</span>.</li>
+<li>Logical operators: <span class="math inline">\(\bar{Z} = Z_1 Z_2 Z_3\)</span>, <span class="math inline">\(\bar{X} = X_1 X_2 X_3\)</span> (or <span class="math inline">\(X_1\)</span>). ( <span class="math inline">\(\bar{X}=X_1 X_2 X_3\)</span>, <span class="math inline">\([ \bar{X}, M_1] = [X_1 X_2 X_3, X_1 X_2] = X_3(X_1 X_2)(X_1 X_2) = X_3 \neq 0\)</span>. <em>Correction</em>: <span class="math inline">\(\bar{X} = X_1 X_2 X_3\)</span> is incorrect. <span class="math inline">\(\bar{X} = X_1\)</span>.</li>
+<li>Logical operators <span class="math inline">\(\bar{X} = X_1 X_2 X_3\)</span>, <span class="math inline">\(\bar{Z} = Z_1 Z_2 Z_3\)</span>. ( <span class="math inline">\(X\)</span> operators commute with each other, <span class="math inline">\(Z\)</span> operators commute with each other) <em>Correction</em>: <span class="math inline">\(\bar{Z} = Z_1 Z_2 Z_3\)</span>, <span class="math inline">\(\bar{X} = X_1\)</span>. <span class="math inline">\([\bar{X}, M_1] = [X_1, X_1 X_2] = 0\)</span>. <span class="math inline">\([\bar{X}, M_2] = [X_1, X_2 X_3] \neq 0\)</span>.</li>
+<li><em>Revised correction</em>: <span class="math inline">\(\bar{X} = X_1 X_2 X_3\)</span>, <span class="math inline">\(\bar{Z} = Z_1 Z_2 Z_3\)</span>. (Bit flip code: <span class="math inline">\(\bar{Z}=Z_1 Z_2 Z_3, \bar{X}=X_1 X_2 X_3, d=3\)</span>. Phase flip code: <span class="math inline">\(\bar{Z}=Z_1 Z_2 Z_3, \bar{X}=X_1 X_2 X_3, d=3\)</span>.)</li>
+<li>The parameters are <strong><span class="math inline">\([[3, 1, 3]]\)</span></strong>. (Both codes)</li>
+</ul></li>
+<li><span class="math inline">\([M_1, M_2] = [XZZXI, IXZZX]\)</span>. The overlapping qubits are the 2nd, 3rd, and 4th qubits.
+<ul>
+<li>2nd qubit: <span class="math inline">\([Z, X] \neq 0\)</span> (anti-commute)</li>
+<li>3rd qubit: <span class="math inline">\([Z, Z] = 0\)</span> (commute)</li>
+<li>4th qubit: <span class="math inline">\([X, Z] \neq 0\)</span> (anti-commute)</li>
+<li>Since there are 2 anti-commutations (even), <span class="math inline">\(M_1 M_2 = (-1)^2 M_2 M_1 = M_2 M_1\)</span>. Therefore, <span class="math inline">\([M_1, M_2]=0\)</span> (commute).</li>
+</ul></li>
+<li><span class="math inline">\(d = 2t+1\)</span>. <span class="math inline">\(3 = 2t+1 \implies 2t=2 \implies t=1\)</span>. The 9-qubit Shor code can correct <strong>1</strong> arbitrary single-qubit error.</li>
+<li>The <span class="math inline">\(X_2\)</span> error is an <span class="math inline">\(X\)</span>-type error.
+<ul>
+<li>An <span class="math inline">\(X\)</span> error anti-commutes with <span class="math inline">\(Z\)</span> stabilizers and commutes with <span class="math inline">\(X\)</span> stabilizers.</li>
+<li>The plaquette stabilizers (<span class="math inline">\(Z\)</span>-type) that include the 2nd qubit are <span class="math inline">\(M_1=Z_1 Z_2 Z_4 Z_5\)</span> and <span class="math inline">\(M_2=Z_2 Z_3 Z_5 Z_6\)</span>.</li>
+<li>Therefore, <span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span> will have -1 eigenvalues. (Total of <strong>2</strong> <strong>Z-stabilizers</strong>)</li>
+</ul></li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

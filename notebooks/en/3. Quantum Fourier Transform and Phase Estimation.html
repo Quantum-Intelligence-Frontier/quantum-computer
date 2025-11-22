@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>quantum-fourier-transform-and-phase-estimation – Quantum Information &amp; Computing</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-f507c7d0488cb7630e20aad62ad8c2aa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>window.MathJax = {loader: {load: ['[tex]/boldsymbol']},tex: {packages: {'[+]': ['boldsymbol']}}};</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar docked">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/en/1. Principles of Quantum Computation.html">Chapters</a></li><li class="breadcrumb-item"><a href="../../notebooks/en/3. Quantum Fourier Transform and Phase Estimation.html">3. Quantum Fourier Transform and Phase Estimation</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">English</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index_en.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">English</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">한국어</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/0. Table of Contents.ipynb" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Table of Contents</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapters</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/1. Principles of Quantum Computation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Principles of Quantum Computation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/2. Quantum Parallelism and Initial Algorithms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Quantum Parallelism and Initial Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/3. Quantum Fourier Transform and Phase Estimation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">3. Quantum Fourier Transform and Phase Estimation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/4. Shor's prime factorization algorithm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Shor’s Prime Factorization Algorithm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/5. Grover's search algorithm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Grover’s Search Algorithm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/6. Foundations and Modeling of Quantum Errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Foundations and Modeling of Quantum Errors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/7. Quantum Error Correction Code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Quantum Error Correction Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/8. Stabilizer Code and Surface Code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8. Stabilizer Code and Surface Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/9. Conditions for Quantum Hardware.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. Conditions for Quantum Hardware</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/10. Major Qubit Platforms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10. Major Qubit Platforms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/Appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#chapter-3.-quantum-fourier-transform-and-phase-estimation" id="toc-chapter-3.-quantum-fourier-transform-and-phase-estimation" class="nav-link active" data-scroll-target="#chapter-3.-quantum-fourier-transform-and-phase-estimation">Chapter 3. Quantum Fourier Transform and Phase Estimation</a>
+  <ul class="collapse">
+  <li><a href="#fundamental-concepts" id="toc-fundamental-concepts" class="nav-link" data-scroll-target="#fundamental-concepts">1. Fundamental Concepts</a></li>
+  <li><a href="#symbols-and-key-relations" id="toc-symbols-and-key-relations" class="nav-link" data-scroll-target="#symbols-and-key-relations">2. Symbols and Key Relations</a></li>
+  <li><a href="#easy-examples-examples-with-deeper-insight" id="toc-easy-examples-examples-with-deeper-insight" class="nav-link" data-scroll-target="#easy-examples-examples-with-deeper-insight">3. Easy Examples (Examples with Deeper Insight)</a></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">4. Practice Problems</a></li>
+  <li><a href="#explanation" id="toc-explanation" class="nav-link" data-scroll-target="#explanation">5. Explanation</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/en/1. Principles of Quantum Computation.html">Chapters</a></li><li class="breadcrumb-item"><a href="../../notebooks/en/3. Quantum Fourier Transform and Phase Estimation.html">3. Quantum Fourier Transform and Phase Estimation</a></li></ol></nav></header>
+
+
+
+
+<hr style="border-top: 3px double \#333;">
+<section id="chapter-3.-quantum-fourier-transform-and-phase-estimation" class="level1">
+<h1>Chapter 3. Quantum Fourier Transform and Phase Estimation</h1>
+<p>In Chapter 2, we learned how to find the ‘global property’ (constant or balanced) of <span class="math inline">\(f(x)\)</span> using quantum parallelism. However, the true power of quantum computers lies in finding the <strong>Periodicity</strong> of <span class="math inline">\(f(x)\)</span>, which is the core of Shor’s factorization algorithm that we will learn in Chapter 4.</p>
+<p>The most powerful mathematical tool for finding periodicity is the <strong>Fourier Transform</strong>. In this chapter, we introduce the <strong>Quantum Fourier Transform (QFT)</strong>, which is the quantum version of the classical Fourier Transform. QFT is exponentially faster than its classical counterpart (FFT), and it itself acts as the core engine of a powerful algorithm called <strong>Quantum Phase Estimation</strong>.</p>
+<hr>
+<section id="fundamental-concepts" class="level3">
+<h3 class="anchored" data-anchor-id="fundamental-concepts">1. Fundamental Concepts</h3>
+<ul>
+<li><p><strong>Discrete Fourier Transform (DFT)</strong>: The classical DFT takes <span class="math inline">\(N\)</span> data points (signals) <span class="math inline">\(x_0, \dots, x_{N-1}\)</span> as input and transforms them into <span class="math inline">\(N\)</span> frequencies (amplitudes) <span class="math inline">\(y_0, \dots, y_{N-1}\)</span> that compose the signal. <span class="math display">\[y_k = \frac{1}{\sqrt{N}} \sum_{j=0}^{N-1} x_j e^{2\pi i jk / N}\]</span> This transforms information in the ‘time’ domain into information in the ‘frequency’ domain.</p></li>
+<li><p><strong>Quantum Fourier Transform (QFT)</strong>: QFT is the quantum version of DFT. It is a <strong>unitary transformation</strong> that transforms <span class="math inline">\(N=2^n\)</span> computational basis states into a new basis called the Fourier basis. <span class="math display">\[\text{QFT} |x\rangle = \frac{1}{\sqrt{N}}\sum_{y=0}^{N-1} e^{2\pi i xy / N} |y\rangle\]</span></p>
+<ul>
+<li><strong>Meaning</strong>: It transforms a single state <span class="math inline">\(|x\rangle\)</span> (a ‘tick’ at time ‘x’) into a state where all <span class="math inline">\(y\)</span> frequency components are superposed.</li>
+</ul></li>
+<li><p><strong>Efficiency of QFT</strong>: Classically, the fastest method for performing DFT on <span class="math inline">\(N\)</span> points (FFT) requires about <span class="math inline">\(O(N \log N)\)</span> operations. Since <span class="math inline">\(N=2^n\)</span>, this becomes <span class="math inline">\(O(n 2^n)\)</span>, which is <strong>exponential</strong> in <span class="math inline">\(n\)</span>. QFT using a quantum circuit can be implemented with only <strong><span class="math inline">\(O(n^2)\)</span></strong> gates. This is an <strong>exponential speedup</strong>.</p></li>
+<li><p><strong>QFT Circuit</strong>: QFT is not composed of a single gate, but rather a combination of the <strong>Hadamard (H) gate</strong> and <strong>Controlled-Rotation gates</strong> learned in Chapter 1.</p>
+<ul>
+<li><span class="math inline">\(R_k\)</span> gate: <span class="math inline">\(R_k = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; e^{2\pi i / 2^k} \end{pmatrix}\)</span> (rotation by <span class="math inline">\(2\pi/2^k\)</span> radians about the Z-axis)</li>
+</ul></li>
+<li><p><strong>Quantum Phase Estimation (QPE)</strong>: The most powerful application of QFT. Given a unitary operator <span class="math inline">\(U\)</span> and its eigenstate <span class="math inline">\(|\psi\rangle\)</span>, it is an algorithm that finds the <strong>phase <span class="math inline">\(\phi\)</span></strong> of the eigenvalue satisfying <span class="math inline">\(U|\psi\rangle = e^{2\pi i \phi} |\psi\rangle\)</span>.</p></li>
+<li><p><strong>Inverse QFT (QFT<span class="math inline">\(^\dagger\)</span>)</strong>: Since QFT is a unitary transformation, its inverse transformation (<span class="math inline">\(\text{QFT}^\dagger\)</span>) exists. This transforms the Fourier basis (frequency) back into the computational basis (time/value). The phase estimation algorithm uses <strong>inverse QFT</strong> rather than QFT to read the final answer.</p></li>
+</ul>
+<hr>
+</section>
+<section id="symbols-and-key-relations" class="level3">
+<h3 class="anchored" data-anchor-id="symbols-and-key-relations">2. Symbols and Key Relations</h3>
+<ul>
+<li><p><strong>QFT (Definition)</strong>: <span class="math inline">\(N=2^n\)</span> <span class="math display">\[\text{QFT}_{N} : |x\rangle \mapsto \frac{1}{\sqrt{N}}\sum_{y=0}^{N-1} \omega_N^{xy} |y\rangle \quad (\text{where, } \omega_N = e^{2\pi i / N})\]</span></p></li>
+<li><p><strong>QFT (Circuit Decomposition for Multiplication)</strong>: The QFT for an <span class="math inline">\(n\)</span>-qubit state <span class="math inline">\(|x\rangle = |x_1 x_2 \dots x_n\rangle\)</span> (binary number <span class="math inline">\(x_j \in \{0, 1\}\)</span>) is beautifully decomposed as follows. (<span class="math inline">\(0.x_k x_{k+1} \dots\)</span> is a binary fraction) <span class="math display">\[\text{QFT}|x\rangle = \frac{1}{\sqrt{2^n}} \left( |0\rangle + e^{2\pi i 0.x_n} |1\rangle \right) \otimes \left( |0\rangle + e^{2\pi i 0.x_{n-1}x_n} |1\rangle \right) \otimes \dots \otimes \left( |0\rangle + e^{2\pi i 0.x_1 x_2 \dots x_n} |1\rangle \right)\]</span></p></li>
+<li><p><strong>Core of Phase Estimation (QPE)</strong>:</p>
+<ul>
+<li><strong>Input</strong>: <span class="math inline">\(n\)</span> counting qubits <span class="math inline">\(|0\rangle^{\otimes n}\)</span> and an eigenstate <span class="math inline">\(|\psi\rangle\)</span> of <span class="math inline">\(U\)</span>.</li>
+<li><strong>Intermediate State (After Controlled-U Operation)</strong>: <span class="math inline">\(H^{\otimes n}|0\rangle^{\otimes n} |\psi\rangle \to \frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1} |k\rangle |\psi\rangle\)</span> <span class="math inline">\(\xrightarrow{C-U^{2^k} \text{ Applied}} \frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1} U^k |k\rangle |\psi\rangle = \frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1} (e^{2\pi i \phi})^k |k\rangle |\psi\rangle\)</span> <span class="math display">\[= \left( \frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1} e^{2\pi i \phi k} |k\rangle \right) \otimes |\psi\rangle\]</span></li>
+<li><strong>Final State (After Applying Inverse QFT)</strong>: Applying <span class="math inline">\(\text{QFT}^\dagger\)</span> to the counting register of the above intermediate state, <span class="math display">\[|\tilde{\phi}\rangle \otimes |\psi\rangle \quad (\text{where, } |\tilde{\phi}\rangle \text{ is an } n\text{-bit approximation of } \phi)\]</span></li>
+</ul></li>
+</ul>
+<hr>
+</section>
+<section id="easy-examples-examples-with-deeper-insight" class="level3">
+<h3 class="anchored" data-anchor-id="easy-examples-examples-with-deeper-insight">3. Easy Examples (Examples with Deeper Insight)</h3>
+<section id="example-1-meaning-of-qft-n2-n4" class="level4">
+<h4 class="anchored" data-anchor-id="example-1-meaning-of-qft-n2-n4">Example 1: Meaning of QFT (n=2, N=4)</h4>
+<ul>
+<li><p><strong>Question</strong>: QFT transforms to ‘frequency’, what does that mean?</p></li>
+<li><p><strong>Answer</strong>: QFT changes the state on the ‘time axis’ to the state on the ‘frequency axis’.</p></li>
+<li><p><strong>Scenario</strong>: <span class="math inline">\(N=4\)</span> (<span class="math inline">\(n=2\)</span>) system, <span class="math inline">\(\omega = e^{2\pi i / 4} = i\)</span>.</p>
+<ul>
+<li><span class="math inline">\(|0\rangle \equiv |00\rangle\)</span>: “Tick 0”</li>
+<li><span class="math inline">\(|1\rangle \equiv |01\rangle\)</span>: “Tick 1”</li>
+<li><span class="math inline">\(|2\rangle \equiv |10\rangle\)</span>: “Tick 2”</li>
+<li><span class="math inline">\(|3\rangle \equiv |11\rangle\)</span>: “Tick 3”</li>
+</ul></li>
+<li><p><strong>Calculation</strong>: <span class="math inline">\(\text{QFT}|1\rangle = \frac{1}{\sqrt{4}}\sum_{y=0}^{3} \omega^{1\cdot y} |y\rangle = \frac{1}{2}( \omega^0|0\rangle + \omega^1|1\rangle + \omega^2|2\rangle + \omega^3|3\rangle )\)</span> <span class="math inline">\(= \frac{1}{2}( |0\rangle + i|1\rangle + i^2|2\rangle + i^3|3\rangle ) = \frac{1}{2}( |0\rangle + i|1\rangle - |2\rangle - i|3\rangle )\)</span></p>
+<ul>
+<li><p><strong>💡 Detailed Explanation (Frequency Encoding)</strong>:</p>
+<blockquote class="blockquote">
+<p>“Tick 1”(<span class="math inline">\(|1\rangle\)</span>) state appears to have all frequency 0, 1, 2, 3 components. But look closely at these coefficients <span class="math inline">\((1, i, -1, -i)\)</span>. This means that the phase increases by <span class="math inline">\(1/4\)</span> (i.e., frequency ‘1’) consistently as <span class="math inline">\(y=0 \to 3\)</span>, from <span class="math inline">\(0^\circ \to 90^\circ \to 180^\circ \to 270^\circ\)</span>. In contrast, <span class="math inline">\(\text{QFT}|0\rangle = \frac{1}{2}(|0\rangle + |1\rangle + |2\rangle + |3\rangle)\)</span>.</p>
+</blockquote>
+<blockquote class="blockquote">
+<ul>
+<li><strong>QFT <span class="math inline">\(|0\rangle\)</span></strong>: Represents frequency 0 (DC component). No phase change occurs.</li>
+<li><strong>QFT <span class="math inline">\(|1\rangle\)</span></strong>: Represents frequency 1 (1/4 cycle). The phase changes by a factor of <span class="math inline">\(i\)</span>.</li>
+<li><strong>QFT <span class="math inline">\(|2\rangle\)</span></strong>: Represents frequency 2 (2/4 cycle). The phase changes by a factor of <span class="math inline">\(-1\)</span>.</li>
+<li><strong>QFT <span class="math inline">\(|3\rangle\)</span></strong>: Represents frequency 3 (3/4 cycle). The phase changes by a factor of <span class="math inline">\(-i\)</span>.</li>
+</ul>
+</blockquote>
+<blockquote class="blockquote">
+<p>That is, QFT <strong>transforms the computational basis <span class="math inline">\(|x\rangle\)</span> into a superposition state with phases corresponding to frequency <span class="math inline">\(x\)</span></strong>.</p>
+</blockquote></li>
+</ul></li>
+</ul>
+</section>
+<section id="example-2-qft-circuit-n3-n8" class="level4">
+<h4 class="anchored" data-anchor-id="example-2-qft-circuit-n3-n8">Example 2: QFT Circuit (n=3, <span class="math inline">\(N=8\)</span>)</h4>
+<ul>
+<li><p><strong>Scenario</strong>: Construct an n=3 qubit QFT circuit. <span class="math inline">\(R_k\)</span> denotes a <span class="math inline">\(C-R_{j-k}\)</span> gate between qubits <span class="math inline">\(j, k\)</span>.</p></li>
+<li><p><strong>Circuit Diagram</strong>:</p>
+<p><span class="math inline">\(|x_1\rangle \longrightarrow [H] \--- [R_2] \--- [R_3] \--- \text{SWAP} \longrightarrow |\tilde{x}_3\rangle\)</span> <span class="math inline">\(|x_2\rangle \longrightarrow \quad \quad [H] \--- [R_2] \--- \text{SWAP} \longrightarrow |\tilde{x}_2\rangle\)</span> <span class="math inline">\(|x_3\rangle \longrightarrow \quad \quad \quad \quad [H] \--- \quad \quad \quad \longrightarrow |\tilde{x}_1\rangle\)</span></p></li>
+<li><p><strong>💡 Detailed Explanation (How the Circuit Works and <span class="math inline">\(O(n^2)\)</span> Efficiency)</strong>:</p>
+<blockquote class="blockquote">
+<p>Read the product decomposition formula (<span class="math inline">\(\text{QFT}|x\rangle \propto \dots \otimes (|0\rangle + e^{2\pi i 0.x_1 x_2 x_n} |1\rangle)\)</span>) in reverse.</p>
+</blockquote>
+<blockquote class="blockquote">
+<ol type="1">
+<li><strong>Bottom-most qubit (<span class="math inline">\(|\tilde{x}_1\rangle\)</span> creation)</strong>: The bottom line should be <span class="math inline">\(\frac{1}{\sqrt{2}}(|0\rangle + e^{2\pi i 0.x_1 x_2 x_3} |1\rangle)\)</span>. (Binary fraction <span class="math inline">\(0.x_1 x_2 x_3 = x_1/2 + x_2/4 + x_3/8\)</span>)</li>
+</ol>
+</blockquote>
+<blockquote class="blockquote">
+<ul>
+<li><span class="math inline">\(x_1\)</span> is <span class="math inline">\(R_2\)</span> (<span class="math inline">\(\pi/2\)</span>) rotation, <span class="math inline">\(x_2\)</span> is <span class="math inline">\(R_3\)</span> (<span class="math inline">\(\pi/4\)</span>) rotation, <span class="math inline">\(x_3\)</span> is <span class="math inline">\(R_4\)</span> (<span class="math inline">\(\pi/8\)</span>) rotation… Oh, this is the last term of the product decomposition formula!</li>
+</ul>
+<ol start="2" type="1">
+<li><strong>Top qubit (<span class="math inline">\(|\tilde{x}_3\rangle\)</span> creation)</strong>: The top row should be <span class="math inline">\(\frac{1}{\sqrt{2}}(|0\rangle + e^{2\pi i 0.x_3} |1\rangle)\)</span>.</li>
+</ol>
+</blockquote>
+<ul>
+<li>Applying the <span class="math inline">\(H\)</span> gate to <span class="math inline">\(|x_3\rangle\)</span> results in <span class="math inline">\(\frac{1}{\sqrt{2}}(|0\rangle + (-1)^{x_3}|1\rangle) = \frac{1}{\sqrt{2}}(|0\rangle + e^{i\pi x_3}|1\rangle) = \frac{1}{\sqrt{2}}(|0\rangle + e^{2\pi i 0.x_3}|1\rangle)\)</span>. (binary fraction <span class="math inline">\(0.x_3 = x_3/2\)</span>)</li>
+<li>This is the first term of the product decomposition formula.</li>
+<li></li>
+</ul></li>
+</ul>
+<blockquote class="blockquote">
+<ol start="3" type="1">
+<li><strong>Efficiency</strong>: Looking at the circuit, the 1st qubit requires <span class="math inline">\(H\)</span> and <span class="math inline">\((n-1)\)</span> C-ROT gates, the 2nd qubit requires <span class="math inline">\(H\)</span> and <span class="math inline">\((n-2)\)</span> gates, …, the <span class="math inline">\(n\)</span>th qubit requires only 1 <span class="math inline">\(H\)</span> gate. The total number of gates is <span class="math inline">\(n + (n-1) + \dots + 1 = n(n+1)/2\)</span>. (excluding SWAP) This is <span class="math inline">\(O(n^2)\)</span>. When <span class="math inline">\(n=1000\)</span>, classical FFT requires <span class="math inline">\(\approx 1000 \cdot 2^{1000}\)</span> (impossible), but QFT only requires <span class="math inline">\(\approx 1000^2 / 2 = 500,000\)</span> (very fast) gates.</li>
+</ol>
+</blockquote>
+</section>
+<section id="example-3-phase-estimation-qpe---finding-the-phase-of-the-t-gate" class="level4">
+<h4 class="anchored" data-anchor-id="example-3-phase-estimation-qpe---finding-the-phase-of-the-t-gate">Example 3: Phase Estimation (QPE) - Finding the Phase of the T Gate</h4>
+<ul>
+<li><strong>Problem</strong>: The <span class="math inline">\(T\)</span> gate (<span class="math inline">\(T = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; e^{i\pi/4} \end{pmatrix}\)</span>) has an eigenstate <span class="math inline">\(|1\rangle\)</span>. Since <span class="math inline">\(T|1\rangle = e^{i\pi/4}|1\rangle = e^{2\pi i (1/8)}|1\rangle\)</span>, <span class="math inline">\(\phi = 1/8\)</span>.<br>
+Let’s find <span class="math inline">\(\phi=1/8\)</span> (binary 0.001) using QPE with <span class="math inline">\(n=3\)</span> bit precision.<br>
+</li>
+<li><strong>Circuit</strong>: Prepare 3 counting qubits <span class="math inline">\(|000\rangle\)</span> and a target qubit <span class="math inline">\(|1\rangle\)</span>.<br>
+</li>
+<li><strong>Computation (Step-by-step)</strong>:
+<ol type="1">
+<li><strong>H Gate</strong>: Counting qubits <span class="math inline">\(\to \frac{1}{\sqrt{8}}\sum_{k=0}^{7} |k\rangle\)</span>.<br>
+</li>
+<li><strong>Controlled-U Operation</strong>:
+<ul>
+<li>If <span class="math inline">\(k=1\)</span> (<span class="math inline">\(|001\rangle\)</span>): Apply <span class="math inline">\(C-T^{2^0} = C-T^1\)</span> <span class="math inline">\(\to e^{2\pi i \phi \cdot 1}\)</span> phase<br>
+</li>
+<li>If <span class="math inline">\(k=2\)</span> (<span class="math inline">\(|010\rangle\)</span>): Apply <span class="math inline">\(C-T^{2^1} = C-T^2\)</span> <span class="math inline">\(\to e^{2\pi i \phi \cdot 2}\)</span> phase<br>
+</li>
+<li>…<br>
+</li>
+<li>If <span class="math inline">\(k\)</span>: <span class="math inline">\(\to e^{2\pi i \phi k}\)</span> phase<br>
+</li>
+</ul></li>
+<li><strong>Intermediate State</strong>: <span class="math inline">\(\left( \frac{1}{\sqrt{8}}\sum_{k=0}^{7} e^{2\pi i \phi k} |k\rangle \right) \otimes |1\rangle\)</span><br>
+</li>
+<li><strong>Substitute <span class="math inline">\(\phi = 1/8\)</span></strong>: <span class="math inline">\(\left( \frac{1}{\sqrt{8}}\sum_{k=0}^{7} e^{2\pi i (k/8)} |k\rangle \right) \otimes |1\rangle\)</span><br>
+</li>
+<li><strong>Apply Inverse QFT</strong>:<br>
+Consider the QFT definition <span class="math inline">\(\text{QFT}|x\rangle = \frac{1}{\sqrt{N}}\sum_y e^{2\pi i xy/N} |y\rangle\)</span>.<br>
+If <span class="math inline">\(x=1\)</span>, then <span class="math inline">\(\text{QFT}|1\rangle = \frac{1}{\sqrt{8}}\sum_k e^{2\pi i (k/8)} |k\rangle\)</span>.<br>
+This exactly matches the state in step 4!<br>
+Therefore, applying <span class="math inline">\(\text{QFT}^\dagger\)</span> (inverse transformation) to this state gives:<br>
+<span class="math inline">\(\text{QFT}^\dagger \left( \frac{1}{\sqrt{8}}\sum_{k=0}^{7} e^{2\pi i (k/8)} |k\rangle \right) = |1\rangle = |001\rangle\)</span><br>
+</li>
+</ol></li>
+<li><strong>💡 Detailed Explanation (Measurement)</strong>:<br>
+&gt; Measuring the counting register always yields <strong><span class="math inline">\(|001\rangle\)</span></strong>.<br>
+&gt; Interpreting the binary <span class="math inline">\(001\)</span> as a fraction gives <span class="math inline">\(0.001_2\)</span>, and<br>
+&gt; <span class="math inline">\(0.001_2 = 0 \cdot \frac{1}{2} + 0 \cdot \frac{1}{4} + 1 \cdot \frac{1}{8} = 1/8\)</span>.<br>
+&gt; We have precisely determined the phase <span class="math inline">\(\phi=1/8\)</span> of the <span class="math inline">\(T\)</span> gate using QPE!</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="practice-problems" class="level3">
+<h3 class="anchored" data-anchor-id="practice-problems">4. Practice Problems</h3>
+<ol type="1">
+<li><strong>QFT (n=2)</strong>: Calculate the result of <span class="math inline">\(\text{QFT}|00\rangle\)</span> in the <span class="math inline">\(n=2\)</span> (N=4) system, and compare it with the <span class="math inline">\(\text{QFT}|0\rangle\)</span> from Example 1.<br>
+</li>
+<li><strong>QFT (n=2)</strong>: Calculate <span class="math inline">\(\text{QFT}|10\rangle\)</span> (i.e., <span class="math inline">\(\text{QFT}|2\rangle\)</span>).<br>
+</li>
+<li><strong>QFT Circuit (n=2)</strong>: Draw the 2-qubit QFT circuit (as in Example 2), and count how many total gates are needed (including SWAP).<br>
+</li>
+<li><strong>QPE (S gate)</strong>: What is the phase <span class="math inline">\(\phi\)</span> of the <span class="math inline">\(S\)</span> gate (<span class="math inline">\(S|1\rangle = i|1\rangle\)</span>)? (in the form <span class="math inline">\(e^{2\pi i \phi}\)</span>) If we use <span class="math inline">\(n=2\)</span>-bit QPE to find this <span class="math inline">\(\phi\)</span>, what would be the measurement result (in binary)?<br>
+</li>
+<li><strong>QPE (Inaccurate)</strong>: If <span class="math inline">\(\phi = 1/3\)</span> and we perform QPE with <span class="math inline">\(n=3\)</span> bits, predict what the measurement result would be.</li>
+</ol>
+<hr>
+</section>
+<section id="explanation" class="level3">
+<h3 class="anchored" data-anchor-id="explanation">5. Explanation</h3>
+<ol type="1">
+<li><span class="math inline">\(\text{QFT}|00\rangle = \text{QFT}|0\rangle = \frac{1}{\sqrt{4}}\sum_{y=0}^{3} e^{2\pi i (0\cdot y) / 4} |y\rangle = \frac{1}{2}\sum |y\rangle = \frac{1}{2}(|00\rangle + |01\rangle + |10\rangle + |11\rangle)\)</span>. This is the same as <span class="math inline">\(\text{QFT}|0\rangle\)</span> in Example 1.<br>
+</li>
+<li><span class="math inline">\(\text{QFT}|10\rangle = \text{QFT}|2\rangle = \frac{1}{2}\sum_{y=0}^{3} e^{2\pi i (2y) / 4} |y\rangle = \frac{1}{2}\sum_{y=0}^{3} e^{\pi i y} |y\rangle\)</span><br>
+<span class="math inline">\(= \frac{1}{2}(|0\rangle + e^{\pi i}|1\rangle + e^{2\pi i}|2\rangle + e^{3\pi i}|3\rangle) = \frac{1}{2}(|0\rangle - |1\rangle + |2\rangle - |3\rangle)\)</span>.<br>
+</li>
+<li>Circuit: <span class="math inline">\(|x_1\rangle \to [H] \to [R_2] \to \text{SWAP}\)</span><br>
+<span class="math inline">\(|x_2\rangle \to \quad \quad [H] \to \text{SWAP}\)</span><br>
+A total of 4 gates (2 H, 1 <span class="math inline">\(C-R_2\)</span>, 1 SWAP) are needed.<br>
+</li>
+<li><span class="math inline">\(S|1\rangle = i|1\rangle = e^{i\pi/2}|1\rangle = e^{2\pi i (1/4)}|1\rangle\)</span>. Therefore, <span class="math inline">\(\phi = 1/4\)</span>.<br>
+When encoded with <span class="math inline">\(n=2\)</span> bits, <span class="math inline">\(\phi = 0.01_2\)</span> (<span class="math inline">\(0 \cdot \frac{1}{2} + 1 \cdot \frac{1}{4} = 1/4\)</span>).<br>
+The measurement result is <span class="math inline">\(|01\rangle\)</span>.<br>
+</li>
+<li><span class="math inline">\(\phi = 1/3 \approx 0.010101\dots_2\)</span>. When measured with <span class="math inline">\(n=3\)</span> bits, the result probabilistically gives values near <span class="math inline">\(0.010_2 (= 2/8 = 1/4)\)</span> or <span class="math inline">\(0.011_2 (= 3/8)\)</span>. Since <span class="math inline">\(\phi\)</span> cannot be exactly represented as an <span class="math inline">\(n\)</span>-bit binary number, the measurement result shows a probability distribution around the binary values closest to <span class="math inline">\(\phi\)</span>.</li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

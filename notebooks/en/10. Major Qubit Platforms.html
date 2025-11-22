@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter 10. Major Qubit Platforms – Quantum Information &amp; Computing</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-f507c7d0488cb7630e20aad62ad8c2aa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>window.MathJax = {loader: {load: ['[tex]/boldsymbol']},tex: {packages: {'[+]': ['boldsymbol']}}};</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar docked">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/en/1. Principles of Quantum Computation.html">Chapters</a></li><li class="breadcrumb-item"><a href="../../notebooks/en/10. Major Qubit Platforms.html">10. Major Qubit Platforms</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">English</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index_en.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">English</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">한국어</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/0. Table of Contents.ipynb" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Table of Contents</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapters</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/1. Principles of Quantum Computation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Principles of Quantum Computation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/2. Quantum Parallelism and Initial Algorithms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Quantum Parallelism and Initial Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/3. Quantum Fourier Transform and Phase Estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Quantum Fourier Transform and Phase Estimation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/4. Shor's prime factorization algorithm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Shor’s Prime Factorization Algorithm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/5. Grover's search algorithm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Grover’s Search Algorithm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/6. Foundations and Modeling of Quantum Errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Foundations and Modeling of Quantum Errors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/7. Quantum Error Correction Code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Quantum Error Correction Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/8. Stabilizer Code and Surface Code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8. Stabilizer Code and Surface Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/9. Conditions for Quantum Hardware.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. Conditions for Quantum Hardware</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/10. Major Qubit Platforms.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">10. Major Qubit Platforms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/Appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#key-elements-of-qubit-platforms" id="toc-key-elements-of-qubit-platforms" class="nav-link active" data-scroll-target="#key-elements-of-qubit-platforms">1. Key Elements of Qubit Platforms</a></li>
+  <li><a href="#comparison-of-major-qubit-platforms-2025" id="toc-comparison-of-major-qubit-platforms-2025" class="nav-link" data-scroll-target="#comparison-of-major-qubit-platforms-2025">2. Comparison of Major Qubit Platforms (2025)</a></li>
+  <li><a href="#two-emerging-leading-platforms-neutral-atoms-and-photons" id="toc-two-emerging-leading-platforms-neutral-atoms-and-photons" class="nav-link" data-scroll-target="#two-emerging-leading-platforms-neutral-atoms-and-photons">3. Two Emerging Leading Platforms: Neutral Atoms and Photons</a></li>
+  <li><a href="#summary-of-othercomplementary-platforms-43" id="toc-summary-of-othercomplementary-platforms-43" class="nav-link" data-scroll-target="#summary-of-othercomplementary-platforms-43">4. Summary of Other/Complementary Platforms [4][3]</a></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">5. Practice Problems</a></li>
+  <li><a href="#explanation" id="toc-explanation" class="nav-link" data-scroll-target="#explanation">6. Explanation</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/en/1. Principles of Quantum Computation.html">Chapters</a></li><li class="breadcrumb-item"><a href="../../notebooks/en/10. Major Qubit Platforms.html">10. Major Qubit Platforms</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter 10. Major Qubit Platforms</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In Chapter 9, we learned about five strict conditions (Devinzenzo’s criteria) required to build a useful quantum computer. The core challenge is resolving a fundamental dilemma: qubits must be sufficiently <strong>isolated</strong> from external noise to have long coherence times (<span class="math inline">\(T_1, T_2\)</span>), while also being precisely <strong>controllable</strong> and <strong>measurable</strong> when needed.</p>
+<p>Currently, research labs and companies worldwide are competing to create the “best qubits” based on different physical systems to resolve this dilemma. In particular, superconducting circuits, ion traps, neutral atoms, semiconductor spins, photons, and defect centers (such as NV centers) are the main candidates. This chapter compares the basic principles, recent performance trends, and pros and cons of the most promising quantum hardware platforms as of 2025.</p>
+<hr>
+<section id="key-elements-of-qubit-platforms" class="level3">
+<h3 class="anchored" data-anchor-id="key-elements-of-qubit-platforms">1. Key Elements of Qubit Platforms</h3>
+<p>For any physical system to be used as a qubit, it must implement the following three core functions:</p>
+<ol type="1">
+<li><p><strong>Definition (Encoding) of $ $ and $ $</strong><br>
+Two quantum states (typically two energy levels) that are relatively stable against external noise but clearly distinguishable must be selected as $ $ (ground state) and $ $ (excited state). Depending on the physical implementation, various options exist, such as the direction of an electron’s spin, hyperfine levels, energy levels of a resonator, polarization of photons, or spin states of defect centers.</p></li>
+<li><p><strong>Control (Control – Gate)</strong><br>
+To implement arbitrary rotations on the Bloch sphere, external electromagnetic pulses (microwaves, lasers, RF, etc.) with a frequency $ $ that exactly matches the energy difference $ E = $ between $ $ and $ $ must be applied. In practical devices, the amplitude, phase, and duration of these pulses are precisely controlled at the nanosecond scale (for superconducting/spin qubits) to the microsecond scale (for ion/neutral atom qubits), enabling the implementation of single- and two-qubit gates.</p></li>
+<li><p><strong>Interaction (Interaction – CNOT and other two-qubit gates)</strong><br>
+Effective interactions between qubits must be designed so that the state of one qubit can influence the state of another. This is implemented through common electromagnetic resonators, collective vibrational modes (phonons), Rydberg interactions, exchange interactions, or nonlinear optical processes. According to Devinzenzo’s criteria, the key is whether these interactions are sufficiently fast (short gate time), accurate relative to noise, and allow for a flexible connection structure (e.g., 2D lattice, global coupling).</p></li>
+</ol>
+<p>Another important point is the distinction between “<strong>physical qubits</strong>” and “<strong>logical qubits</strong>.” Since dozens to hundreds of physical qubits are required to construct a single logical qubit for error correction, the <strong>scalability</strong> of the platform has become as crucial as actual performance.</p>
+<hr>
+</section>
+<section id="comparison-of-major-qubit-platforms-2025" class="level3">
+<h3 class="anchored" data-anchor-id="comparison-of-major-qubit-platforms-2025">2. Comparison of Major Qubit Platforms (2025)</h3>
+<p>Today, quantum hardware considered as “serious candidates” in industry and research is generally categorized into five families: superconducting circuits, ion traps, neutral atoms, photons, and semiconductor spins. Defect centers such as diamond NV centers are increasingly specialized for sensor, communication, and node applications.</p>
+<p>This section maintains the three platforms from the previous chapter (superconducting, ion traps, semiconductor spins) but briefly updates each platform’s representative performance metrics and research directions for 2023–2025.</p>
+<hr>
+<section id="platform-1-superconducting-qubits" class="level4">
+<h4 class="anchored" data-anchor-id="platform-1-superconducting-qubits">Platform 1: Superconducting Qubits</h4>
+<ul>
+<li><p><strong>System</strong><br>
+Uses electrical circuits made from superconductors cooled to near absolute zero (about <span class="math inline">\(10\,\mathrm{mK}\)</span>), typically consisting of LC resonators and Josephson junctions. Transmons and fluxonium are the most commonly used variants.</p></li>
+<li><p><strong>Definition of $ , $</strong><br>
+A simple LC circuit behaves as a harmonic oscillator with energy <span class="math inline">\(E_n \propto (n+1/2)\)</span>, resulting in equal spacing between <span class="math inline">\(E_{0\to1}\)</span> and <span class="math inline">\(E_{1\to2}\)</span>, which causes easy leakage from $ <span class="math inline">\(.
+Inserting a Josephson junction makes the potential nonlinear, altering the energy level spacing (\)</span>E_{0} E_{1}$), allowing selection of two levels to define $ $ and $ $.</p></li>
+<li><p><strong>Control (Gate)</strong><br>
+A microwave pulse corresponding to $ E_{01} $ is applied to transmission lines on the chip to implement single-qubit rotation, with gate times of 10–50 ns being typical in current industrial standards.<br>
+Recent studies have reported energy lifetimes <span class="math inline">\(T_1\)</span> of transmons at the level of 0.3 ms and Ramsey coherence times of fluxonium reaching 1.5 ms through material (e.g., tantalum) and process improvements.</p></li>
+<li><p><strong>Interaction (CNOT)</strong><br>
+Two qubits are weakly coupled via capacitors or resonators (e.g., coplanar waveguide resonators), and 2-qubit gates are implemented using effects such as exchange interaction or cross-resonance at specific frequencies.</p></li>
+<li><p><strong>Recent Performance Snapshot (Approximate Range)</strong></p>
+<ul>
+<li>Coherence time: Based on transmons, <span class="math inline">\(T_1, T_2\)</span> are in the range of tens to hundreds of µs, with top devices reporting up to 0.1–0.3 ms.<br>
+</li>
+<li>1- and 2-qubit gate fidelity: Cases achieving 99.9% fidelity have been reported (particularly for fluxonium-type devices).</li>
+</ul></li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pros</th>
+<th style="text-align: left;">Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fast gate speed $ _{} 1050, $, favorable for digital quantum algorithms.</td>
+<td style="text-align: left;"><span class="math inline">\(T_2\)</span> is typically in the range of tens to hundreds of µs on most chips, requiring thousands or more physical qubits for large-scale error correction.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Prototypes with hundreds to thousands of qubits integrated on a single chip using photolithography-based semiconductor processes already exist.</td>
+<td style="text-align: left;">Dilution refrigerators at ultra-low temperatures are essential, and complex wiring and electronic stacks make system-wide scalability a challenge.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Strong interaction design is easily achievable, enabling implementation of 2D lattice structures and various coupling topologies.[4][3]</td>
+<td style="text-align: left;">Device-to-device variation and analysis of noise sources are difficult due to microscopic defects in Josephson junctions and material interfaces.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="platform-2-trapped-ion-qubits" class="level4">
+<h4 class="anchored" data-anchor-id="platform-2-trapped-ion-qubits">Platform 2: Trapped Ion Qubits</h4>
+<ul>
+<li><p><strong>System</strong><br>
+Ions (primarily Ca<span class="math inline">\(^{+}\)</span>, Yb<span class="math inline">\(^{+}\)</span>, etc.) are suspended in air within a vacuum chamber using electric fields or RF fields in a Paul trap or Penning trap, and are trapped in a line or 2D array.</p></li>
+<li><p><strong>Definition of $ , $</strong><br>
+Qubits are defined by selecting two hyperfine or electronic levels of the ion, with frequency stability comparable to atomic clocks, making all ions effectively identical “replica qubits.”<br>
+Studies from the 2020s have reported exceptionally long coherence times for hyperfine qubits, ranging from 0.2–600 s.</p></li>
+<li><p><strong>Control (Gate)</strong><br>
+Laser pulses focused on individual ions or ion pairs or microwave fields are used to rotate internal levels, with single-qubit gate times typically in the range of a few to several tens of µs.</p></li>
+<li><p><strong>Interaction (CNOT)</strong><br>
+Ions repel each other via Coulomb forces and share collective vibrational modes (phonons) as a “bus,” transferring spin information from one ion to phonons and then recombining them with the spin of another ion using methods such as the Mølmer–Sørensen gate to implement two-qubit gates.</p></li>
+<li><p><strong>Recent Performance Snapshot</strong></p>
+<ul>
+<li>Coherence time: Internal state <span class="math inline">\(T_2\)</span> reported up to seconds–hundreds of seconds.<br>
+</li>
+<li>Gate fidelity: Results approaching 99.9% for both single- and two-qubit gates have been reported, and are also being utilized in error correction experiments.</li>
+</ul></li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pros</th>
+<th style="text-align: left;">Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Very long coherence time (seconds–minutes) and high measurement accuracy make it one of the cleanest physical qubits today.</td>
+<td style="text-align: left;">Gate speed is relatively slow due to laser control and phonon mode adjustment, at the level of $ _{} 10100, $.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">In small systems, it provides an interaction structure close to all-to-all connectivity, which is beneficial for compilation.</td>
+<td style="text-align: left;">To scale to hundreds or thousands of ions, complex scaling strategies such as shuttling architectures and inter-module optical coupling are required.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Based on atomic physics, there is minimal device-to-device variation, and once calibrated, long-term reproducibility is good.</td>
+<td style="text-align: left;">Experimental equipment is complex and bulky, requiring additional engineering for rack-mounted commercialization, including vacuum chambers, multiple lasers, and stabilization devices.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="platform-3-semiconductor-spin-qubits" class="level4">
+<h4 class="anchored" data-anchor-id="platform-3-semiconductor-spin-qubits">Platform 3: Semiconductor (Spin) Qubits</h4>
+<ul>
+<li><p><strong>System</strong><br>
+Gate electrodes are used to create a small cage called a “quantum dot” within semiconductor heterostructures such as silicon (Si/SiGe), and the spin of an electron (or nuclear spin) inside the quantum dot is used as a qubit.</p></li>
+<li><p><strong>$ , $ Definition</strong><br>
+Under an external magnetic field <span class="math inline">\(B\)</span>, the electron spin down $ $ and spin up $ $ states are defined as $ $ and $ $, respectively. Spin is less sensitive to noise than charge, allowing for fundamentally long coherence times.</p></li>
+<li><p><strong>Control (Gate)</strong><br>
+In traditional ESR (Electron Spin Resonance), microwaves corresponding to the spin resonance frequency are applied to rotate the spin. For a more environmentally friendly approach, electrically induced spin resonance (E-DSR) is also being studied.<br>
+In the latest silicon quantum dot chips, single-qubit gate times are in the range of ns–tens of ns, and two-qubit exchange gates have demonstrated fast operation in the range of tens of ns–hundreds of ns.</p></li>
+<li><p><strong>Interaction (CNOT)</strong><br>
+By placing two quantum dots tens of nm apart to allow their wavefunctions to overlap, exchange interaction occurs, and this is used to construct two-qubit gates via <span class="math inline">\(ZZ\)</span> or SWAP-like interactions.</p></li>
+<li><p><strong>Recent Performance Snapshot</strong></p>
+<ul>
+<li>Coherence time: Spin <span class="math inline">\(T_2\)</span> reported up to ms–tens of ms in isotope-purified <span class="math inline">\(^{28}\)</span>Si environments, which is among the best in solid-state platforms.<br>
+</li>
+<li>Gate fidelity: Reports indicate that single-qubit fidelity above 99% and two-qubit CZ gate fidelity above 90% have been achieved in natural Si. | Pros | Cons | | :— | :— | | Can leverage existing CMOS semiconductor processes, theoretically enabling the highest level of scalability potential with millions of qubits integrated on a single chip. | Due to atomic-scale process variations, nuclear spin noise, and charge noise, actual device characteristics vary significantly, making calibration difficult. | | Can arrange qubits with very small pitch, naturally forming a 2D grid based on proximity interactions. | Device design, manufacturing, and control are still in the research phase, and there are many engineering challenges in large-scale simultaneous control and readout circuit integration. | | Spins themselves have long coherence times and high fidelity control, making them theoretically viable candidates that can meet error correction thresholds. | Being very close together leads to severe “crosstalk” and thermal management issues, requiring system-level design. |</li>
+</ul></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="two-emerging-leading-platforms-neutral-atoms-and-photons" class="level3">
+<h3 class="anchored" data-anchor-id="two-emerging-leading-platforms-neutral-atoms-and-photons">3. Two Emerging Leading Platforms: Neutral Atoms and Photons</h3>
+<p>Since the mid-2020s, <strong>neutral atoms (Rydberg)</strong> and <strong>photon-based</strong> platforms have been evaluated as leading candidates on par with superconducting and ion trap platforms, rather than being classified as “others.” Neutral atoms, in particular, excel in analog/digital quantum simulation by arranging hundreds to thousands of atoms in 2D/3D configurations, while photon-based platforms offer unique advantages in room-temperature operation and networking, emerging as leading candidates for quantum internet and data centers.</p>
+<hr>
+<section id="platform-4-neutral-atom-qubits-neutral-atom-rydberg-qubits" class="level4">
+<h4 class="anchored" data-anchor-id="platform-4-neutral-atom-qubits-neutral-atom-rydberg-qubits">Platform 4: Neutral Atom Qubits (Neutral Atom / Rydberg Qubits)</h4>
+<ul>
+<li><p><strong>System</strong><br>
+Cool neutral atoms (rubidium, cesium, etc.) with lasers and trap them in optical lattices or optical tweezers to create 1D/2D/3D arrays, using each atom as a qubit.</p></li>
+<li><p><strong>$ , $ Definition</strong><br>
+Select the ground state and a long-lived excited state (or two hyperfine levels) to define the qubit, with the atoms themselves being “replicable” ideal systems similar to ions.</p></li>
+<li><p><strong>Control (Gates)</strong><br>
+Use lasers to selectively excite and control specific atoms, with single-qubit rotations implemented via nanosecond–microsecond pulses.</p></li>
+<li><p><strong>Interaction (CNOT and Multi-Qubit Gates)</strong><br>
+Exciting atoms to the high-energy Rydberg state causes their electron clouds to expand significantly, enabling strong interactions with other atoms at distances of hundreds of nm–µm. Due to Rydberg interactions and the “Rydberg blockade” effect, multi-qubit gates involving more than two qubits can be relatively naturally implemented.</p></li>
+<li><p><strong>Recent Performance and Scaling</strong></p>
+<ul>
+<li>Number of Qubits: Quantum processors that can simultaneously control hundreds of atoms are already available in research and commercial cloud environments, with roadmaps targeting 1000 qubit scales.</li>
+<li>Coherence and Gates: Gate speed and fidelity are slightly lower than ion traps, but analog quantum simulators are already being applied to practical physical problems.</li>
+</ul></li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pros</th>
+<th style="text-align: left;">Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Can freely arrange hundreds to thousands of atoms in 2D/3D, making it one of the leading platforms in terms of “large-scale qubit count.”</td>
+<td style="text-align: left;">Rydberg gate fidelity and stability are still lower than superconducting and ion platforms, and error accumulation management for long-running algorithms is difficult.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Excels in multi-qubit interactions and analog quantum simulation due to the Rydberg blockade.</td>
+<td style="text-align: left;">Optical trapping and laser control are complex, and experimental and engineering challenges such as atomic loss and reloading issues exist.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Atoms themselves can be used in near-room-temperature environments, allowing operation without cryogenic refrigeration.</td>
+<td style="text-align: left;">Single and two-qubit gate speed and fidelity are still in a transitional phase of rapid improvement, so long-term dominance is not yet certain.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="platform-5-photonic-qubits" class="level4">
+<h4 class="anchored" data-anchor-id="platform-5-photonic-qubits">Platform 5: Photonic Qubits</h4>
+<ul>
+<li><p><strong>System</strong><br>
+Uses photons (light) as qubits, encoding information via polarization <span class="math inline">\(\lvert H\rangle, \lvert V\rangle\)</span>, time bins, paths, or continuous variables (phase, amplitude), etc.<br>
+Implements quantum operations using beam splitters, phase modulators, attenuators, etc., on integrated optical circuits (silica, silicon, SiN, etc.).</p></li>
+<li><p><strong>$ , $ Definition</strong><br>
+For example, the presence of a photon in one of two paths can be defined as <span class="math inline">\(\lvert 0\rangle\)</span>, and the absence in the other as <span class="math inline">\(\lvert 1\rangle\)</span>, or various encoding schemes can be used, such as utilizing the two polarization states.</p></li>
+<li><p><strong>Control (Gates)</strong><br>
+Combines linear optical elements (beam splitters, phase shifters, etc.) and measurements to implement measurement-based quantum computing (MBQC), or designs two-qubit gates using weak nonlinearity.</p></li>
+<li><p><strong>Interaction (CNOT)</strong><br>
+Photons essentially interact very weakly, making it difficult to achieve strong two-qubit interactions in the classical sense.<br>
+Instead, research and development are ongoing to create large-scale cluster states and perform computations via measurements, or to construct “logical photons” using high-quality light sources, detectors, and switches.</p></li>
+<li><p><strong>Recent Trends</strong><br>
+The photonic platform is evaluated as a highly attractive long-term candidate due to its capability for room-temperature operation, natural integration with communication networks, and modular scaling (“quantum data center”).<br>
+Indeed, several companies are aiming to realize logical qubits using large-scale photonic cluster states and error-correction-friendly GKP (bosonic) codes.</p></li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pros</th>
+<th style="text-align: left;">Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Can operate at room temperature and naturally integrate with optical fiber and communication infrastructure, making it optimal for quantum networks and cloud services.</td>
+<td style="text-align: left;">Due to challenges such as photon loss, detection efficiency, and obtaining high-quality light sources, error correction for large-scale universal quantum computing is extremely difficult.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Inherently robust against decoherence and easy to maintain quantum states over long-distance transmission.</td>
+<td style="text-align: left;">Strong two-qubit interactions are difficult to achieve, so most implementations rely on measurement-based or probabilistic gates.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A modular scaling roadmap is proposed, involving replicating and connecting chips and optical modules.</td>
+<td style="text-align: left;">So far, there are no examples of stable large-scale logical qubit implementations, making the timing for practical algorithm execution uncertain.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="summary-of-othercomplementary-platforms-43" class="level3">
+<h3 class="anchored" data-anchor-id="summary-of-othercomplementary-platforms-43">4. Summary of Other/Complementary Platforms [4][3]</h3>
+<p>The following platforms are generally viewed as complementary candidates with strengths in specific applications (sensing, network nodes, hybrid architectures, etc.) rather than as “mainstream” platforms in 2025.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Platform</th>
+<th style="text-align: left;">Qubit Encoding</th>
+<th style="text-align: left;">Control Method</th>
+<th style="text-align: left;">Pros</th>
+<th style="text-align: left;">Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Diamond NV centers and defect centers (NV in diamond, NV in SiC, etc.)</td>
+<td style="text-align: left;">Electronic and nuclear spin states in nitrogen-vacancy defects in diamond or SiC lattices.</td>
+<td style="text-align: left;">Microwave, laser, magnetic field pulses.</td>
+<td style="text-align: left;">Can maintain coherence times of tens of µs to milliseconds at room temperature, making it very promising for quantum sensors and quantum communication nodes.</td>
+<td style="text-align: left;">It is difficult to strongly entangle distant defects or arrange them in large-scale lattice configurations.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Topological qubits (Majorana, etc.)</td>
+<td style="text-align: left;">Information encoded in topologically protected quasi-particles (Majorana modes, etc.).</td>
+<td style="text-align: left;">Theoretically proposed braiding operations, electric gates, etc.</td>
+<td style="text-align: left;">Provides “self-error-correcting” qubits robust against defects in principle, allowing for high error tolerance.</td>
+<td style="text-align: left;">Experimental verification is still lacking, and achieving reproducibility at the process and device level required for large-scale processors remains a challenge.</td>
+</tr>
+</tbody>
+</table>
+<p>(Note: Neutral atom and photonic platforms have already been covered in a separate section in Chapter 3, so this table only summarizes defect-center and topological platforms.)</p>
+<hr>
+</section>
+<section id="practice-problems" class="level3">
+<h3 class="anchored" data-anchor-id="practice-problems">5. Practice Problems</h3>
+<ol type="1">
+<li><p><strong>Platform Selection (Update)</strong><br>
+What are the platforms that are “the fastest but have relatively short coherence times” and “the slowest but have the longest coherence times”? Based on 2025 standards, describe where neutral atom platforms stand between these two extremes.</p></li>
+<li><p><strong>Josephson Junction and Nonlinearity</strong><br>
+Explain why Josephson junctions are essential in superconducting qubits, from the perspective of “harmonic oscillator energy level structure” and the nonlinearity “<span class="math inline">\(E_{0\to1} \neq E_{1\to2}\)</span>”, and describe how this contributes to improving gate fidelity.</p></li>
+<li><p><strong>Bus in Ion Trap CNOT</strong><br>
+What is the physical degree of freedom that mediates information between qubits when performing a CNOT gate in ion trap qubits, and explain why this degree of freedom provides “global” coupling across the entire chain.</p></li>
+<li><p><strong>Semiconductor vs Superconducting – Scalability Discussion</strong><br>
+Summarize the reasons why semiconductor companies like Intel are strategically showing significant interest in semiconductor (spin) qubits instead of superconducting qubits, from the perspectives of (a) utilization of existing CMOS processes, (b) chip integration density, and (c) long-term error correction.</p></li>
+<li><p><strong>Neutral Atom vs Ion Trap</strong><br>
+Although both neutral atom qubits and ion trap qubits use atoms, they differ significantly in (a) trapping methods, (b) interaction mechanisms (phonon vs Rydberg), and (c) scalability strategies. Compare and contrast the two platforms for each of these three aspects.</p></li>
+<li><p><strong>Advantages and Disadvantages of Photonic Qubits</strong><br>
+Although photonic qubits are highly attractive for operation at room temperature and communication, explain why they have not become the mainstream of universal quantum computers, from the perspectives of (a) two-qubit interactions, (b) loss and detection efficiency, and (c) error correction.</p></li>
+</ol>
+<hr>
+</section>
+<section id="explanation" class="level3">
+<h3 class="anchored" data-anchor-id="explanation">6. Explanation</h3>
+<ol type="1">
+<li><p><strong>Fastest/Slowest, and the Position of Neutral Atoms</strong><br>
+The leading platforms that currently provide the fastest gates are superconducting qubits and semiconductor spin qubits, with gate times of approximately 10–50 ns (superconducting) or ns–several tens of ns (spin). Conversely, the slowest but most stable platform is ion traps, where gates take several–several tens of µs, but internal state coherence times can be on the order of seconds to minutes, which is highly favorable for reducing error accumulation. Neutral atom platforms lag slightly behind ion traps in terms of gate speed and fidelity, but they can arrange many more atoms in 2D/3D configurations, placing them in an intermediate position as “slower but providing a large number of qubits.”</p></li>
+<li><p><strong>Role of Josephson Junctions</strong><br>
+A pure LC resonator is a harmonic oscillator with uniform energy level spacing, so microwave pulses targeting the $ $ transition simultaneously induce $ $ transitions, causing leakage to higher energy levels. Josephson junctions provide a nonlinear inductance, creating a non-harmonic potential, resulting in <span class="math inline">\(E_{0\to1} \neq E_{1\to2}\)</span>, allowing selective resonance between only two levels. By separating energy spacing, control pulses rarely induce unwanted high-level transitions, reducing leakage errors and significantly improving the fidelity of one- and two-qubit gates.</p></li>
+<li><p><strong>Bus for Ion Trap CNOT: Collective Vibration (Phonon)</strong><br>
+Ions are arranged in a line due to Coulomb repulsion, sharing collective vibrational modes like a single “elastic string.” By appropriately combining lasers, the internal spin state of a specific ion can be temporarily stored in this collective vibrational mode (phonon) and then recombined with the spin of another ion, transferring information via spin–phonon–spin. Since this collective vibrational mode spreads across the entire chain, ions can interact through the same phonon mode even at long distances, effectively functioning as a bus close to a fully connected structure.</p></li>
+<li><p><strong>Semiconductor vs Superconductor – Why Focus on Semiconductor Spin</strong><br>
+Semiconductor spin qubits can leverage existing silicon-based CMOS processes, allowing the relatively direct use of current semiconductor industry infrastructure (300 mm wafers, process equipment).<br>
+Superconducting qubits are also fabricated using photolithography, but their materials, processes, and packaging differ from conventional logic CMOS, requiring the entire system, including cryogenic, high-frequency wiring, to be redesigned from scratch.<br>
+From the perspective of semiconductor companies, the vision of utilizing decades of accumulated expertise in fine processes and integrated circuit design to integrate hundreds of thousands of spin qubits “like transistors” provides significant long-term scalability advantages.</p></li>
+<li><p><strong>Neutral Atoms vs Ion Traps</strong><br>
+In terms of trapping methods, ion traps use electric fields to capture charged ions, while neutral atoms use optical tweezers and lattices to hold charge-free atoms within the potential of light.<br>
+Regarding interaction mechanisms, ions use collective vibrations (phonons) caused by Coulomb interactions as a bus, whereas neutral atoms directly implement two-qubit or multi-qubit gates by utilizing strong long-range interactions generated when excited to Rydberg states.<br>
+In terms of scalability, ion chains face difficulties beyond tens to hundreds due to the complexity of phonon modes and the increasing number of control lasers, whereas neutral atoms can geometrically scale up to hundreds to thousands via 2D/3D arrays, although the quality and control precision of each qubit are still under development.</p></li>
+<li><p><strong>Why Photonic Qubits Are Challenging</strong><br>
+Photonic qubits operate at room temperature and can transmit states over long distances with minimal loss through optical fibers, making them ideal for communication and networking.<br>
+However, photons naturally do not interact, requiring nonlinear media, measurement-based protocols, or large-scale auxiliary photons for two-qubit gates, leading to complex circuits and lower success probabilities.<br>
+Additionally, factors such as photon loss, incomplete detection, and non-ideal light sources can accumulate, exponentially increasing the resources (number of photons, modules) required for error correction, thereby delaying the practical realization of a universal photonic quantum computer.</p></li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

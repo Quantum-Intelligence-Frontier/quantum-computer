@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>quarto-input3fb7c87392871587 – Quantum Information &amp; Computing</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-f507c7d0488cb7630e20aad62ad8c2aa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>window.MathJax = {loader: {load: ['[tex]/boldsymbol']},tex: {packages: {'[+]': ['boldsymbol']}}};</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar docked">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/ko/1. 양자 계산의 원리.html">본문</a></li><li class="breadcrumb-item"><a href="../../notebooks/ko/5.그로버의 검색 알고리즘.html">5. 그로버의 검색 알고리즘</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">한국어</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index_en.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">English</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">한국어</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/ko/목차.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">목차</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">본문</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/ko/1. 양자 계산의 원리.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. 양자 계산의 원리</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/ko/2.양자 병렬성과 초기 알고리즘.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. 양자 병렬성과 초기 알고리즘</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/ko/3.양자 푸리에 변환과 위상 추정.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. 양자 푸리에 변환과 위상 추정</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/ko/4.쇼어의 소인수분해 알고리즘.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. 쇼어의 소인수분해 알고리즘</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/ko/5.그로버의 검색 알고리즘.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">5. 그로버의 검색 알고리즘</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/ko/6.양자 오류의 기초와 모델링.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. 양자 오류의 기초와 모델링</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/ko/7.양자 오류 정정 코드.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. 양자 오류 정정 코드</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/ko/8.안정자 코드와 표면 코드.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8. 안정자 코드와 표면 코드</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/ko/9.양자 하드웨어의 조건.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. 양자 하드웨어의 조건</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/ko/10.주요 큐빗 플랫폼.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10. 주요 큐빗 플랫폼</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/ko/부록.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">부록</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#제5장.-그로버의-검색-알고리즘" id="toc-제5장.-그로버의-검색-알고리즘" class="nav-link active" data-scroll-target="#제5장.-그로버의-검색-알고리즘">제5장. 그로버의 검색 알고리즘</a>
+  <ul class="collapse">
+  <li><a href="#기본-개념-fundamental-concepts" id="toc-기본-개념-fundamental-concepts" class="nav-link" data-scroll-target="#기본-개념-fundamental-concepts">1. 기본 개념 (Fundamental Concepts)</a></li>
+  <li><a href="#기호-및-핵심-관계식" id="toc-기호-및-핵심-관계식" class="nav-link" data-scroll-target="#기호-및-핵심-관계식">2. 기호 및 핵심 관계식</a></li>
+  <li><a href="#손쉬운-예제-examples-with-deeper-insight" id="toc-손쉬운-예제-examples-with-deeper-insight" class="nav-link" data-scroll-target="#손쉬운-예제-examples-with-deeper-insight">3. 손쉬운 예제 (Examples with Deeper Insight)</a></li>
+  <li><a href="#연습문제" id="toc-연습문제" class="nav-link" data-scroll-target="#연습문제">4. 연습문제</a></li>
+  <li><a href="#해설" id="toc-해설" class="nav-link" data-scroll-target="#해설">5. 해설</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/ko/1. 양자 계산의 원리.html">본문</a></li><li class="breadcrumb-item"><a href="../../notebooks/ko/5.그로버의 검색 알고리즘.html">5. 그로버의 검색 알고리즘</a></li></ol></nav></header>
+
+
+
+
+<hr style="border-top: 3px double \#333;">
+<section id="제5장.-그로버의-검색-알고리즘" class="level1">
+<h1>제5장. 그로버의 검색 알고리즘</h1>
+<p>4장의 쇼어(Shor) 알고리즘은 ’주기성’이라는 <strong>구조화된(structured)</strong> 문제에서 지수적 속도 향상을 보여주었습니다. 하지만 만약 문제가 ’주기’와 같은 특별한 구조가 없다면 어떨까요?</p>
+<p>전화번호부에서 이름을 찾아 전화번호를 찾는 것은 빠릅니다(구조화된 검색). 하지만 전화번호로 이름을 찾는 것은, 처음부터 끝까지 하나씩 다 확인하는 수밖에 없습니다(비구조화된 검색). 고전적으로 <span class="math inline">\(N\)</span>개의 항목이 있는 비구조화된 데이터베이스를 검색하려면 평균 <span class="math inline">\(N/2\)</span>번, 최악의 경우 <span class="math inline">\(N\)</span>번의 확인이 필요합니다.</p>
+<p>1996년 로브 그로버(Lov Grover)는 양자 컴퓨터가 이 <strong>비구조화된(unstructured) 검색</strong> 문제를 단 <span class="math inline">\(O(\sqrt{N})\)</span>번의 오라클 호출만으로 풀 수 있음을 보였습니다. 이는 지수적 속도 향상은 아니지만, <span class="math inline">\(N\)</span>이 매우 클 때(예: <span class="math inline">\(N=1조\)</span>) <span class="math inline">\(O(N)\)</span>을 <span class="math inline">\(O(\sqrt{N})\)</span> (1조 vs 100만)으로 바꾸는 강력한 <strong>2차(quadratic) 속도 향상</strong>입니다.</p>
+<p>이 알고리즘의 핵심 원리는 ‘정답’ 상태의 <strong>진폭을 증폭(Amplitude Amplification)</strong>시키는 것입니다.</p>
+<hr>
+<section id="기본-개념-fundamental-concepts" class="level3">
+<h3 class="anchored" data-anchor-id="기본-개념-fundamental-concepts">1. 기본 개념 (Fundamental Concepts)</h3>
+<ul>
+<li><p><strong>비구조화된 검색 문제</strong>: <span class="math inline">\(N=2^n\)</span>개의 항목이 담긴 블랙박스(오라클)가 있습니다. 이 중 단 하나의 항목(<span class="math inline">\(w\)</span>)이 ‘표시된(marked)’ 항목입니다. 우리는 이 <span class="math inline">\(w\)</span>를 찾아야 합니다.</p>
+<ul>
+<li><strong>오라클 함수</strong>: <span class="math inline">\(f(x)\)</span>는 <span class="math inline">\(x=w\)</span>일 때 <span class="math inline">\(f(w)=1\)</span>이고, <span class="math inline">\(x \neq w\)</span>일 때 <span class="math inline">\(f(x)=0\)</span>입니다.</li>
+</ul></li>
+<li><p><strong>그로버 오라클 (<span class="math inline">\(U_w\)</span>)</strong>: 2장의 도이치 알고리즘처럼, 오라클은 답을 직접 알려주지 않고 ’위상 반동(Phase Kickback)’을 이용해 답을 표시합니다. <span class="math display">\[U_w |x\rangle = (-1)^{f(x)} |x\rangle\]</span></p>
+<ul>
+<li><strong>작용</strong>: 오라클은 ‘표시된’ 항목 <span class="math inline">\(|w\rangle\)</span>의 위상만 <span class="math inline">\(-1\)</span>로 뒤집고, 나머지 항목들은 그대로 둡니다.
+<ul>
+<li><span class="math inline">\(|w\rangle \quad \xrightarrow{U_w} \quad -|w\rangle\)</span></li>
+<li><span class="math inline">\(|x\rangle \quad \xrightarrow{U_w} \quad |x\rangle \quad (\text{if } x \neq w)\)</span></li>
+</ul></li>
+<li>이는 기하학적으로 <span class="math inline">\(|w\rangle\)</span> 벡터에 수직인 초평면을 기준으로 모든 벡터를 <strong>반사(reflection)</strong>시키는 연산입니다.</li>
+</ul></li>
+<li><p><strong>진폭 증폭 (Amplitude Amplification)</strong>: 그로버 알고리즘의 핵심 전략입니다.</p>
+<ol type="1">
+<li><strong>시작</strong>: <span class="math inline">\(H\)</span> 게이트를 이용해 모든 <span class="math inline">\(N\)</span>개 항목의 진폭이 <span class="math inline">\(1/\sqrt{N}\)</span>로 동일한 균등 중첩 상태 <span class="math inline">\(|s\rangle\)</span>에서 시작합니다.</li>
+<li><strong>반전</strong>: 오라클 <span class="math inline">\(U_w\)</span>를 적용하여 정답 <span class="math inline">\(|w\rangle\)</span>의 진폭만 <span class="math inline">\(-1/\sqrt{N}\)</span>으로 뒤집습니다.</li>
+<li><strong>증폭</strong>: ’그로버 확산 연산자(<span class="math inline">\(U_s\)</span>)’를 적용하여, 모든 진폭들을 <strong>평균값(<span class="math inline">\(\mu\)</span>)을 기준</strong>으로 뒤집습니다(Inversion about the mean).</li>
+<li><strong>결과</strong>: 음수였던 <span class="math inline">\(|w\rangle\)</span>의 진폭은 평균보다 훨씬 위로 솟아오르고, 양수였던 다른 항목들의 진폭은 조금씩 낮아집니다.</li>
+<li>이 과정을 <span class="math inline">\(O(\sqrt{N})\)</span>번 반복합니다.</li>
+</ol></li>
+<li><p><strong>그로버 확산 연산자 (<span class="math inline">\(U_s\)</span>)</strong>: ’평균에 대한 반전’을 수행하는 연산자입니다. <span class="math inline">\(U_s = 2|s\rangle\langle s| - \mathbf{1}\)</span></p>
+<ul>
+<li><span class="math inline">\(|s\rangle = H^{\otimes n}|0\rangle^{\otimes n}\)</span> (균등 중첩 상태)</li>
+<li><span class="math inline">\(U_s\)</span>는 모든 진폭 <span class="math inline">\(a_i\)</span>를 <span class="math inline">\(a_i \to 2\mu - a_i\)</span> (단, <span class="math inline">\(\mu = \frac{1}{N}\sum_i a_i\)</span>)로 변환합니다.</li>
+</ul></li>
+</ul>
+<hr>
+</section>
+<section id="기호-및-핵심-관계식" class="level3">
+<h3 class="anchored" data-anchor-id="기호-및-핵심-관계식">2. 기호 및 핵심 관계식</h3>
+<ul>
+<li><p><strong>그로버 반복 (Grover Iterate) <span class="math inline">\(G\)</span></strong>: 알고리즘의 핵심 반복 단계(Iteration)는 오라클과 확산 연산자의 연속 적용입니다. <span class="math display">\[G = U_s U_w\]</span></p></li>
+<li><p><strong>핵심 상태 정의</strong>: 알고리즘의 전 과정은 2차원 평면에서 일어나는 <strong>회전</strong>으로 완벽하게 기술될 수 있습니다. 이 평면을 구성하는 두 축은 다음과 같습니다.</p>
+<ul>
+<li><strong>‘정답’ 상태 (marked state)</strong>: <span class="math inline">\(|w\rangle\)</span></li>
+<li><strong>‘오답’ 상태 (unmarked states)</strong>: <span class="math inline">\(|\alpha\rangle = \frac{1}{\sqrt{N-1}}\sum_{x \neq w} |x\rangle\)</span></li>
+<li><strong>시작 상태 (uniform state)</strong>: <span class="math inline">\(|s\rangle = \frac{1}{\sqrt{N}}\sum_{x} |x\rangle = \sqrt{\frac{N-1}{N}}|\alpha\rangle + \sqrt{\frac{1}{N}}|w\rangle\)</span></li>
+</ul></li>
+<li><p><strong>기하학적 해석 (Geometrical Interpretation)</strong>:</p>
+<ul>
+<li><span class="math inline">\(|s\rangle = \cos(\theta)|\alpha\rangle + \sin(\theta)|w\rangle \quad\)</span> (단, <span class="math inline">\(\sin(\theta) = 1/\sqrt{N}\)</span>)</li>
+<li><span class="math inline">\(\theta\)</span>는 <span class="math inline">\(|s\rangle\)</span>와 ‘오답’ 축 <span class="math inline">\(|\alpha\rangle\)</span> 사이의 초기 각도이며, <span class="math inline">\(N\)</span>이 크면 매우 작습니다.</li>
+<li><span class="math inline">\(U_w\)</span> = <span class="math inline">\(|\alpha\rangle\)</span> 축에 대한 <strong>반사(Reflection)</strong></li>
+<li><span class="math inline">\(U_s\)</span> = <span class="math inline">\(|s\rangle\)</span> 축에 대한 <strong>반사(Reflection)</strong></li>
+<li><strong><span class="math inline">\(G = U_s U_w\)</span></strong>: 두 번의 반사는 <strong>회전</strong>과 같습니다. <span class="math inline">\(G\)</span>는 상태 벡터를 <span class="math inline">\(|w\rangle\)</span> 방향으로 <strong><span class="math inline">\(2\theta\)</span></strong>만큼 회전시킵니다.</li>
+</ul></li>
+<li><p><strong>최적 반복 횟수 (<span class="math inline">\(k\)</span>)</strong>: 초기 각도 <span class="math inline">\(\theta\)</span>에서 시작하여 ‘정답’ 축 <span class="math inline">\(|w\rangle\)</span>(각도 <span class="math inline">\(90^\circ = \pi/2\)</span>)에 가장 가까이 가려면, <span class="math inline">\(k(2\theta) \approx \pi/2 \implies k \approx \frac{\pi}{4\theta}\)</span> <span class="math inline">\(N\)</span>이 매우 클 때, <span class="math inline">\(\sin(\theta) \approx \theta \approx 1/\sqrt{N}\)</span> 이므로, <span class="math display">\[k \approx \frac{\pi}{4}\sqrt{N}\]</span></p></li>
+</ul>
+<hr>
+</section>
+<section id="손쉬운-예제-examples-with-deeper-insight" class="level3">
+<h3 class="anchored" data-anchor-id="손쉬운-예제-examples-with-deeper-insight">3. 손쉬운 예제 (Examples with Deeper Insight)</h3>
+<section id="예제-1-n4-n2---단-한-번의-반복" class="level4">
+<h4 class="anchored" data-anchor-id="예제-1-n4-n2---단-한-번의-반복">예제 1: N=4 (n=2) - 단 한 번의 반복</h4>
+<ul>
+<li><strong>문제</strong>: <span class="math inline">\(N=4\)</span> (<span class="math inline">\(|00\rangle, |01\rangle, |10\rangle, |11\rangle\)</span>) 중, <span class="math inline">\(|11\rangle\)</span>이 정답(<span class="math inline">\(w\)</span>)입니다.</li>
+<li><strong>최적 횟수</strong>: <span class="math inline">\(k \approx \frac{\pi}{4}\sqrt{4} = \pi/2 \approx 1.57\)</span>. 따라서 <span class="math inline">\(k=1\)</span> (단 1회 반복)이 최적입니다.</li>
+<li><strong>계산 (단계별)</strong>:
+<ol type="1">
+<li><strong>시작 <span class="math inline">\(|s\rangle\)</span></strong>: (모든 진폭 <span class="math inline">\(1/2\)</span>) <span class="math inline">\(|s\rangle = \frac{1}{2}(|00\rangle + |01\rangle + |10\rangle + |11\rangle)\)</span></li>
+<li><strong>오라클 <span class="math inline">\(U_w\)</span></strong>: <span class="math inline">\(|11\rangle\)</span>의 위상만 뒤집습니다. <span class="math inline">\(|\psi_1\rangle = \frac{1}{2}(|00\rangle + |01\rangle + |10\rangle - |11\rangle)\)</span></li>
+<li><strong>확산 <span class="math inline">\(U_s\)</span> (평균 반전)</strong>:
+<ul>
+<li><strong>평균 계산</strong>: <span class="math inline">\(\mu = \frac{1}{4} (1/2 + 1/2 + 1/2 - 1/2) = \frac{1}{4}(1) = 1/4\)</span>.</li>
+<li><strong>반전 (<span class="math inline">\(a_i \to 2\mu - a_i\)</span>)</strong>:
+<ul>
+<li><span class="math inline">\(|00\rangle\)</span>: <span class="math inline">\(2(1/4) - (1/2) = 0\)</span></li>
+<li><span class="math inline">\(|01\rangle\)</span>: <span class="math inline">\(2(1/4) - (1/2) = 0\)</span></li>
+<li><span class="math inline">\(|10\rangle\)</span>: <span class="math inline">\(2(1/4) - (1/2) = 0\)</span></li>
+<li><span class="math inline">\(|11\rangle\)</span>: <span class="math inline">\(2(1/4) - (-1/2) = 1/2 + 1/2 = 1\)</span></li>
+</ul></li>
+</ul></li>
+<li><strong>최종 상태 <span class="math inline">\(|\psi_2\rangle\)</span></strong>: <span class="math inline">\(|\psi_2\rangle = 0|00\rangle + 0|01\rangle + 0|10\rangle + 1|11\rangle = |11\rangle\)</span></li>
+</ol></li>
+<li><strong>💡 상세 설명 (100% 확률)</strong>: &gt; 단 1회의 반복(<span class="math inline">\(G\)</span>)으로, 모든 항목에 균등했던 확률(<span class="math inline">\(P_i=25\%\)</span>)이 정답인 <span class="math inline">\(|11\rangle\)</span>에 100%로 증폭되었습니다. 측정을 하면 항상 <span class="math inline">\(|11\rangle\)</span>을 얻습니다. <span class="math inline">\(N=4\)</span>의 경우, 고전적으로 평균 2.25회(<span class="math inline">\(N/2+...\)</span>) 필요한 검색을 단 1회 만에 완료했습니다.</li>
+</ul>
+</section>
+<section id="예제-2-기하학적-해석-n4" class="level4">
+<h4 class="anchored" data-anchor-id="예제-2-기하학적-해석-n4">예제 2: 기하학적 해석 (N=4)</h4>
+<ul>
+<li><p><strong>상황</strong>: 예제 1을 2차원 회전으로 해석해 봅시다.</p></li>
+<li><p><strong>축 정의</strong>:</p>
+<ul>
+<li><span class="math inline">\(|w\rangle = |11\rangle\)</span></li>
+<li><span class="math inline">\(|\alpha\rangle = \frac{1}{\sqrt{3}}(|00\rangle + |01\rangle + |10\rangle)\)</span> (‘오답’ 축)</li>
+</ul></li>
+<li><p><strong>각도 계산</strong>:</p>
+<ul>
+<li><span class="math inline">\(|s\rangle = \sqrt{\frac{3}{4}}|\alpha\rangle + \sqrt{\frac{1}{4}}|w\rangle = \cos(\theta)|\alpha\rangle + \sin(\theta)|w\rangle\)</span></li>
+<li><span class="math inline">\(\sin(\theta) = 1/\sqrt{4} = 1/2 \implies \theta = 30^\circ\)</span> (<span class="math inline">\(\pi/6\)</span>).</li>
+</ul></li>
+<li><p><strong>회전</strong>:</p>
+<ol type="1">
+<li><strong>시작</strong>: 상태 벡터는 <span class="math inline">\(|\alpha\rangle\)</span> 축에서 <span class="math inline">\(\theta=30^\circ\)</span>만큼 떨어진 <span class="math inline">\(|s\rangle\)</span>에 있습니다.</li>
+<li><strong><span class="math inline">\(U_w\)</span> (오라클)</strong>: <span class="math inline">\(|\alpha\rangle\)</span> 축(<span class="math inline">\(x\)</span>축)에 대해 반사합니다. 각도는 <span class="math inline">\(-\theta = -30^\circ\)</span>가 됩니다.</li>
+<li><strong><span class="math inline">\(U_s\)</span> (확산)</strong>: <span class="math inline">\(|s\rangle\)</span> 축(원래 <span class="math inline">\(30^\circ\)</span> 축)에 대해 반사합니다.</li>
+<li><strong>최종 각도</strong>: 새 각도 = (축 각도) + (축 각도 - 현재 각도) <span class="math inline">\(= 30^\circ + (30^\circ - (-30^\circ)) = 30^\circ + 60^\circ = 90^\circ\)</span>.</li>
+</ol></li>
+<li><p><strong>💡 상세 설명</strong>:</p>
+<blockquote class="blockquote">
+<p>최종 각도는 <span class="math inline">\(90^\circ\)</span>입니다. <span class="math inline">\(90^\circ\)</span>는 <span class="math inline">\(|\alpha\rangle\)</span> 축과 수직이며, 이는 곧 <span class="math inline">\(|w\rangle\)</span> 축과 같습니다. 상태 벡터가 정확히 <span class="math inline">\(|w\rangle\)</span>로 회전했음을 기하학적으로 완벽하게 확인했습니다. 이 예제는 그로버의 두 연산자 <span class="math inline">\(U_w\)</span>와 <span class="math inline">\(U_s\)</span>가, <span class="math inline">\(|\alpha\rangle\)</span>와 <span class="math inline">\(|w\rangle\)</span>로 구성된 2D 평면에서 상태 벡터를 <span class="math inline">\(2\theta\)</span>만큼 회전시키는 <strong>회전 연산자 <span class="math inline">\(G\)</span></strong>로 작동함을 명확히 보여줍니다.</p>
+</blockquote></li>
+</ul>
+</section>
+<section id="예제-3-너무-많이-반복하는-경우-over-iteration" class="level4">
+<h4 class="anchored" data-anchor-id="예제-3-너무-많이-반복하는-경우-over-iteration">예제 3: 너무 많이 반복하는 경우 (Over-Iteration)</h4>
+<ul>
+<li><strong>질문</strong>: <span class="math inline">\(k \approx \frac{\pi}{4}\sqrt{N}\)</span>번 반복해야 한다면, <span class="math inline">\(2k\)</span>번 반복하면 더 좋은 것 아닌가요?</li>
+<li><strong>답</strong>: 아닙니다. 정답을 ‘지나치게’ 됩니다.</li>
+<li><strong>상황</strong>: <span class="math inline">\(N=4\)</span> (예제 1)에서 <span class="math inline">\(k=1\)</span>이 최적(<span class="math inline">\(90^\circ\)</span>)이었습니다. 만약 <span class="math inline">\(k=2\)</span>번 반복하면 어떻게 될까요?
+<ol type="1">
+<li><span class="math inline">\(k=1\)</span> 후 상태: <span class="math inline">\(|11\rangle\)</span> (각도 <span class="math inline">\(90^\circ\)</span>)</li>
+<li><span class="math inline">\(U_w\)</span> 적용: <span class="math inline">\(U_w|11\rangle = -|11\rangle\)</span> (각도 <span class="math inline">\(-90^\circ\)</span> 또는 <span class="math inline">\(270^\circ\)</span>)</li>
+<li><span class="math inline">\(U_s\)</span> 적용: <span class="math inline">\(|11\rangle\)</span>는 <span class="math inline">\(|\alpha\rangle\)</span>와 <span class="math inline">\(|s\rangle\)</span>의 선형 결합으로 다시 표현해야 합니다…</li>
+</ol></li>
+<li><strong>기하학적 해석 (더 쉬움)</strong>: <span class="math inline">\(k=1\)</span>회 반복 시 <span class="math inline">\(2\theta = 60^\circ\)</span> 회전하여 <span class="math inline">\(30^\circ \to 90^\circ\)</span>가 됩니다. <span class="math inline">\(k=2\)</span>회 반복 시 <span class="math inline">\(2\theta = 60^\circ\)</span> 더 회전하여 <span class="math inline">\(90^\circ \to 150^\circ\)</span>가 됩니다. <span class="math inline">\(k=3\)</span>회 반복 시 <span class="math inline">\(2\theta = 60^\circ\)</span> 더 회전하여 <span class="math inline">\(150^\circ \to 210^\circ\)</span> (<span class="math inline">\(-\theta = -30^\circ\)</span>와 거의 동일)가 됩니다.</li>
+<li><strong>💡 상세 설명</strong>: &gt; 2회 반복 후(<span class="math inline">\(150^\circ\)</span>), 상태 벡터는 <span class="math inline">\(|w\rangle\)</span> 축(<span class="math inline">\(90^\circ\)</span>)에서 <span class="math inline">\(60^\circ\)</span>나 벗어났습니다. 이때 측정하면 <span class="math inline">\(|w\rangle\)</span>를 찾을 확률 <span class="math inline">\(P(w) = \sin^2(150^\circ) = (1/2)^2 = 25\%\)</span>로, 오히려 초기 상태(<span class="math inline">\(25\%\)</span>)와 같아집니다! &gt; 3회 반복하면(<span class="math inline">\(210^\circ\)</span>), <span class="math inline">\(P(w) = \sin^2(210^\circ) = (-1/2)^2 = 25\%\)</span>입니다. &gt; 그로버 알고리즘은 ’정답’에 도달했을 때 <strong>멈춰야 하는</strong> 섬세한 알고리즘입니다. 최적의 반복 횟수를 알아내려면 <span class="math inline">\(N\)</span>(전체 항목 수)을 미리 알고 있어야 합니다.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="연습문제" class="level3">
+<h3 class="anchored" data-anchor-id="연습문제">4. 연습문제</h3>
+<ol type="1">
+<li><strong>확산 연산자 구축</strong>: <span class="math inline">\(U_s = 2|s\rangle\langle s| - \mathbf{1}\)</span> 연산자를 <span class="math inline">\(H, X, Z\)</span> 게이트를 이용해 어떻게 양자 회로로 구현할 수 있을지 <span class="math inline">\(U_s = H^{\otimes n} (2|0\rangle\langle 0| - \mathbf{1}) H^{\otimes n}\)</span> 항등식을 이용해 설명하십시오.</li>
+<li><strong>최적 횟수 계산</strong>: <span class="math inline">\(N=1,000,000\)</span>개의 항목이 있는 데이터베이스에서 정답을 찾으려면 그로버 알고리즘을 약 몇 번 반복해야 합니까? 고전적 방법과 비교하십시오.</li>
+<li><strong>다중 해 (Multiple Items)</strong>: 만약 <span class="math inline">\(N\)</span>개 중 <span class="math inline">\(M\)</span>개의 항목이 ‘정답’이라면, 초기 상태 <span class="math inline">\(|s\rangle\)</span>에서 정답 상태 부분(<span class="math inline">\(|w\rangle\)</span> 대신 ’정답 부분공간’)이 차지하는 진폭의 제곱(확률)은 얼마입니까?</li>
+<li><strong><span class="math inline">\(N=2\)</span> 검색</strong>: <span class="math inline">\(N=2\)</span> (<span class="math inline">\(|0\rangle, |1\rangle\)</span>) 시스템에서 <span class="math inline">\(|1\rangle\)</span>을 찾는 그로버 알고리즘을 1회 실행하면 어떻게 되는지 계산해보십시오. (힌트: <span class="math inline">\(\theta\)</span>는?)</li>
+<li><strong>쇼어 vs 그로버</strong>: 쇼어 알고리즘과 그로버 알고리즘의 속도 향상(지수적 vs 2차)과, 그들이 해결하는 문제의 유형(구조적 vs 비구조적)을 비교 설명하십시오.</li>
+</ol>
+<hr>
+</section>
+<section id="해설" class="level3">
+<h3 class="anchored" data-anchor-id="해설">5. 해설</h3>
+<ol type="1">
+<li><span class="math inline">\(U_s = H^{\otimes n} (2|0\rangle\langle 0| - \mathbf{1}) H^{\otimes n}\)</span> 입니다.
+<ul>
+<li><span class="math inline">\(H^{\otimes n}\)</span> (하다마드)는 <span class="math inline">\(|s\rangle\)</span>를 <span class="math inline">\(|0\rangle^{\otimes n}\)</span>으로 변환합니다.</li>
+<li><span class="math inline">\((2|0\rangle\langle 0| - \mathbf{1})\)</span> 연산자는 <span class="math inline">\(|0\rangle\)</span> 상태는 그대로 두고, <span class="math inline">\(|0\rangle\)</span>과 직교하는 모든 다른 상태(<span class="math inline">\(|x\rangle \neq |0\rangle\)</span>)의 위상을 <span class="math inline">\(-1\)</span>로 뒤집습니다. (이는 <span class="math inline">\(Z\)</span> 게이트를 <span class="math inline">\(n-1\)</span>개의 제어 큐빗으로 제어하는 C…CZ 게이트와 <span class="math inline">\(X\)</span> 게이트의 조합으로 구현 가능합니다.)</li>
+<li><span class="math inline">\(H^{\otimes n}\)</span> (하다마드)를 다시 적용하여 <span class="math inline">\(|0\rangle^{\otimes n}\)</span>을 <span class="math inline">\(|s\rangle\)</span>로 되돌립니다.</li>
+<li>결과적으로 이 전체 연산은 <span class="math inline">\(|s\rangle\)</span> 상태를 축으로 하는 반사를 수행합니다.</li>
+</ul></li>
+<li>고전적: 평균 <span class="math inline">\(N/2 = 500,000\)</span>회. 최악 <span class="math inline">\(N = 1,000,000\)</span>회. 양자: <span class="math inline">\(k \approx \frac{\pi}{4}\sqrt{N} = \frac{\pi}{4}\sqrt{1,000,000} = \frac{\pi}{4}(1000) \approx 785\)</span>회. 약 785회면 충분하며, 이는 고전적 평균 횟수보다 600배 이상 빠릅니다.</li>
+<li><span class="math inline">\(|s\rangle = \frac{1}{\sqrt{N}}\sum |x\rangle\)</span>. <span class="math inline">\(M\)</span>개의 정답이 있으므로, <span class="math inline">\(|s\rangle\)</span>에서 정답 부분공간이 차지하는 총 진폭 제곱(확률)은 <span class="math inline">\(M \times |1/\sqrt{N}|^2 = M/N\)</span> 입니다. (즉, <span class="math inline">\(\sin^2(\theta) = M/N\)</span>)</li>
+<li><span class="math inline">\(N=2\)</span>. <span class="math inline">\(\sin(\theta) = 1/\sqrt{2} \implies \theta = 45^\circ\)</span> (<span class="math inline">\(\pi/4\)</span>). 회전 각도 <span class="math inline">\(2\theta = 90^\circ\)</span> (<span class="math inline">\(\pi/2\)</span>). 초기 각도 <span class="math inline">\(\theta=45^\circ\)</span>에서 <span class="math inline">\(90^\circ\)</span>를 회전하면 최종 각도는 <span class="math inline">\(135^\circ\)</span>가 됩니다. <span class="math inline">\(P(w) = \sin^2(135^\circ) = (1/\sqrt{2})^2 = 1/2\)</span>. 초기 확률 <span class="math inline">\(50\%\)</span>에서 <span class="math inline">\(50\%\)</span>로 전혀 증폭되지 않습니다. <span class="math inline">\(N=2\)</span>에서는 그로버 알고리즘이 이득이 없습니다.</li>
+<li><strong>쇼어</strong>: ‘주기 찾기’라는 <strong>구조적</strong> 문제를 풉니다. <span class="math inline">\(O(e^n) \to O(n^3)\)</span>로 <strong>지수적</strong> 속도 향상을 제공합니다. <strong>그로버</strong>: ’비구조적 검색’ 문제를 풉니다. <span class="math inline">\(O(N) \to O(\sqrt{N})\)</span> (즉, <span class="math inline">\(O(2^n) \to O(2^{n/2})\)</span>)로 <strong>2차(quadratic)</strong> 속도 향상을 제공합니다.</li>
+</ol>
+<hr>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

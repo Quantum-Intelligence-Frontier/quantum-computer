@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>quantum-error-correction-code – Quantum Information &amp; Computing</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-f507c7d0488cb7630e20aad62ad8c2aa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>window.MathJax = {loader: {load: ['[tex]/boldsymbol']},tex: {packages: {'[+]': ['boldsymbol']}}};</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar docked">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/en/1. Principles of Quantum Computation.html">Chapters</a></li><li class="breadcrumb-item"><a href="../../notebooks/en/7. Quantum Error Correction Code.html">7. Quantum Error Correction Code</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">English</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index_en.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">English</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">한국어</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/0. Table of Contents.ipynb" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Table of Contents</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapters</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/1. Principles of Quantum Computation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Principles of Quantum Computation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/2. Quantum Parallelism and Initial Algorithms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Quantum Parallelism and Initial Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/3. Quantum Fourier Transform and Phase Estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Quantum Fourier Transform and Phase Estimation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/4. Shor's prime factorization algorithm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Shor’s Prime Factorization Algorithm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/5. Grover's search algorithm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Grover’s Search Algorithm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/6. Foundations and Modeling of Quantum Errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Foundations and Modeling of Quantum Errors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/7. Quantum Error Correction Code.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">7. Quantum Error Correction Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/8. Stabilizer Code and Surface Code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8. Stabilizer Code and Surface Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/9. Conditions for Quantum Hardware.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. Conditions for Quantum Hardware</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/10. Major Qubit Platforms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10. Major Qubit Platforms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/Appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#chapter-7.-quantum-error-correction-codes-qecc" id="toc-chapter-7.-quantum-error-correction-codes-qecc" class="nav-link active" data-scroll-target="#chapter-7.-quantum-error-correction-codes-qecc">Chapter 7. Quantum Error Correction Codes (QECC)</a>
+  <ul class="collapse">
+  <li><a href="#fundamental-concepts" id="toc-fundamental-concepts" class="nav-link" data-scroll-target="#fundamental-concepts">1. Fundamental Concepts</a></li>
+  <li><a href="#symbols-and-key-relations" id="toc-symbols-and-key-relations" class="nav-link" data-scroll-target="#symbols-and-key-relations">2. Symbols and Key Relations</a></li>
+  <li><a href="#examples-with-deeper-insight" id="toc-examples-with-deeper-insight" class="nav-link" data-scroll-target="#examples-with-deeper-insight">3. Examples with Deeper Insight</a></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">4. Practice Problems</a></li>
+  <li><a href="#explanation" id="toc-explanation" class="nav-link" data-scroll-target="#explanation">5. Explanation</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/en/1. Principles of Quantum Computation.html">Chapters</a></li><li class="breadcrumb-item"><a href="../../notebooks/en/7. Quantum Error Correction Code.html">7. Quantum Error Correction Code</a></li></ol></nav></header>
+
+
+
+
+<hr style="border-top: 3px double \#333;">
+<section id="chapter-7.-quantum-error-correction-codes-qecc" class="level1">
+<h1>Chapter 7. Quantum Error Correction Codes (QECC)</h1>
+<p>In Chapter 6, we learned that real qubits are exposed to discrete errors such as <span class="math inline">\(X\)</span> (bit-flip), <span class="math inline">\(Z\)</span> (phase-flip), and <span class="math inline">\(Y\)</span> (both). If these errors cannot be corrected, a quantum computer would lose all information to random noise after just a few gates due to errors.</p>
+<p>But how can quantum information be “corrected”? Classical computers replicate ‘1’ as ‘111’ and later detect errors via majority voting. However, quantum mechanics prohibits copying an arbitrary qubit state <span class="math inline">\(|\psi\rangle = \alpha|0\rangle + \beta|1\rangle\)</span> due to the <strong>No-Cloning Theorem</strong>.</p>
+<p><strong>Quantum Error Correction Codes (QECC)</strong> is a remarkable technique that disperses (encodes) information across multiple qubits without “copying” or “direct measurement” (which collapses superposition), and identifies only the “symptoms” of errors using <strong>ancilla qubits</strong>.</p>
+<hr>
+<section id="fundamental-concepts" class="level3">
+<h3 class="anchored" data-anchor-id="fundamental-concepts">1. Fundamental Concepts</h3>
+<ul>
+<li><p><strong>No-Cloning Theorem</strong>: There is no unitary operator that can copy an arbitrary unknown quantum state <span class="math inline">\(|\psi\rangle\)</span> into <span class="math inline">\(|\psi\rangle|\psi\rangle\)</span>. This violates the linearity of quantum mechanics.</p>
+<blockquote class="blockquote">
+<p><strong>Detailed Explanation</strong>: If a cloning operator <span class="math inline">\(U\)</span> exists, <span class="math inline">\(U|\psi_A\rangle|0\rangle = |\psi_A\rangle|\psi_A\rangle\)</span> and <span class="math inline">\(U|\psi_B\rangle|0\rangle = |\psi_B\rangle|\psi_B\rangle\)</span> must hold. By linearity, <span class="math inline">\(U(\alpha|\psi_A\rangle + \beta|\psi_B\rangle)|0\rangle = \alpha|\psi_A\rangle|\psi_A\rangle + \beta|\psi_B\rangle|\psi_B\rangle\)</span>. However, the state we want to copy is <span class="math inline">\((\alpha|\psi_A\rangle + \beta|\psi_B\rangle)\)</span>, so the result of the copy should be <span class="math inline">\((\alpha|\psi_A\rangle + \beta|\psi_B\rangle) \otimes (\alpha|\psi_A\rangle + \beta|\psi_B\rangle)\)</span>. These two results are obviously different due to the cross terms in <span class="math inline">\(\alpha\beta\)</span>.</p>
+</blockquote></li>
+<li><p><strong>Three Steps of Error Correction</strong>:</p>
+<ol type="1">
+<li><strong>Encoding</strong>: Disperse and entangle 1 logical qubit (<span class="math inline">\(|\psi\rangle_L\)</span>) information across <span class="math inline">\(n\)</span> physical qubits.</li>
+<li><strong>Syndrome Measurement</strong>: Extract information (syndrome) about whether an error occurred, what type of error it is, and where it occurred, without disturbing the original data, using ancilla qubits.</li>
+<li><strong>Recovery</strong>: Apply recovery operations (e.g., <span class="math inline">\(X_3\)</span>) corresponding to the measured syndrome to reverse the error.</li>
+</ol></li>
+<li><p><strong>Syndrome - Symptoms of Errors</strong>: The key idea is to <strong>obtain only error information without querying the state of the data (<span class="math inline">\(\alpha, \beta\)</span>)</strong>.</p>
+<ul>
+<li>Example: In a 3-qubit code, we do not ask whether the first qubit is <span class="math inline">\(|0\rangle\)</span> or <span class="math inline">\(|1\rangle\)</span>.</li>
+<li>Instead, we ask whether the first and second qubits are <strong>the same or different</strong> compared to the expected error-free state.</li>
+<li>This “same/different” information is the syndrome, and it does not collapse the superposition of <span class="math inline">\(\alpha, \beta\)</span>.</li>
+</ul></li>
+<li><p><strong>Code Space</strong>: It is a 2-dimensional subspace of the <span class="math inline">\(n\)</span>-qubit Hilbert space where the encoded ‘logical 0’ and ‘logical 1’ reside.</p>
+<ul>
+<li><span class="math inline">\(|0\rangle_L = \text{encoded 0 state}\)</span></li>
+<li><span class="math inline">\(|1\rangle_L = \text{encoded 1 state}\)</span></li>
+<li>General logical state: <span class="math inline">\(|\psi\rangle_L = \alpha|0\rangle_L + \beta|1\rangle_L\)</span></li>
+</ul></li>
+</ul>
+<hr>
+</section>
+<section id="symbols-and-key-relations" class="level3">
+<h3 class="anchored" data-anchor-id="symbols-and-key-relations">2. Symbols and Key Relations</h3>
+<ul>
+<li><p><strong>Logical States</strong>: <span class="math inline">\(|\psi\rangle_L = \alpha|0\rangle_L + \beta|1\rangle_L\)</span></p></li>
+<li><p><strong>Error Operators</strong>: Kraus operators <span class="math inline">\(\{K_i\}\)</span> from Chapter 5 of “Quantum History” (here denoted as <span class="math inline">\(X_1, Z_3\)</span>, etc.)</p></li>
+<li><p><strong>Syndrome Operators</strong>: It is a set of Hermitian operators (observables) <span class="math inline">\(\{M_k\}\)</span> used to detect errors. (Examples: <span class="math inline">\(Z_1 Z_2\)</span>, <span class="math inline">\(Z_2 Z_3\)</span>)</p>
+<ul>
+<li><strong>Condition for error-free states</strong>: All states <span class="math inline">\(|\psi\rangle_L\)</span> in the code space must be common eigenstates of all <span class="math inline">\(M_k\)</span> (typically with eigenvalue +1). <span class="math inline">\(M_k |\psi\rangle_L = (+1) |\psi\rangle_L\)</span>.</li>
+</ul></li>
+<li><p><strong>Error Detection</strong>: If an error <span class="math inline">\(E\)</span> occurs, the state becomes <span class="math inline">\(|\psi'\rangle = E |\psi\rangle_L\)</span>. When <span class="math inline">\(M_k\)</span> and <span class="math inline">\(E\)</span> <strong>anticommute</strong> (<span class="math inline">\(M_k E = -E M_k\)</span>), the syndrome changes. <span class="math inline">\(M_k |\psi'\rangle = M_k E |\psi\rangle_L = -E M_k |\psi\rangle_L = -E |\psi\rangle_L = -|\psi'\rangle\)</span>.</p>
+<ul>
+<li>The measured eigenvalue changes from <span class="math inline">\(+1\)</span> to <span class="math inline">\(-1\)</span>, indicating that an error <span class="math inline">\(E\)</span> has occurred.</li>
+</ul></li>
+<li><p><strong>Recovery</strong>: When a syndrome <span class="math inline">\(s\)</span> is measured, the corresponding recovery operation <span class="math inline">\(R_s\)</span> is applied to restore <span class="math inline">\(R_s E |\psi\rangle_L \propto |\psi\rangle_L\)</span>.</p></li>
+</ul>
+<hr>
+</section>
+<section id="examples-with-deeper-insight" class="level3">
+<h3 class="anchored" data-anchor-id="examples-with-deeper-insight">3. Examples with Deeper Insight</h3>
+<section id="example-1-3-qubit-bit-flip-code-x-error-correction" class="level4">
+<h4 class="anchored" data-anchor-id="example-1-3-qubit-bit-flip-code-x-error-correction">Example 1: 3-Qubit Bit Flip Code (<span class="math inline">\(X\)</span> Error Correction)</h4>
+<ul>
+<li><strong>Objective</strong>: Detects and corrects 1-qubit <span class="math inline">\(X\)</span> errors (e.g., <span class="math inline">\(X_1, X_2, X_3\)</span>).
+<ul>
+<li><strong>Encoding</strong>: (Similar to classical repetition but with superposition possible)
+<ul>
+<li><span class="math inline">\(|0\rangle_L = |000\rangle\)</span><br>
+</li>
+<li><span class="math inline">\(|1\rangle_L = |111\rangle\)</span><br>
+</li>
+<li>Logical state: <span class="math inline">\(|\psi\rangle_L = \alpha|000\rangle + \beta|111\rangle\)</span><br>
+</li>
+</ul></li>
+<li><strong>Syndrome Operators</strong>: “Are neighbors the same?”
+<ul>
+<li><span class="math inline">\(M_1 = Z_1 Z_2\)</span> (Z-parity of qubits 1-2)<br>
+</li>
+<li><span class="math inline">\(M_2 = Z_2 Z_3\)</span> (Z-parity of qubits 2-3)<br>
+</li>
+</ul></li>
+<li><strong>Syndrome Measurement (Operation Principle)</strong>:
+<ul>
+<li><strong>No error (<span class="math inline">\(I\)</span>)</strong>: Applying <span class="math inline">\(M_1\)</span> to <span class="math inline">\(|\psi\rangle_L\)</span> gives <span class="math inline">\(Z_1 Z_2 |000\rangle = (+1)|000\rangle\)</span> and <span class="math inline">\(Z_1 Z_2 |111\rangle = (+1)|111\rangle\)</span>, so the eigenvalue is always <span class="math inline">\(+1\)</span>. <span class="math inline">\(M_2\)</span> also gives <span class="math inline">\(+1\)</span>.
+<ul>
+<li><strong>Syndrome: (+1, +1) <span class="math inline">\(\equiv\)</span> (0, 0)</strong><br>
+</li>
+</ul></li>
+<li><strong><span class="math inline">\(X_1\)</span> error (<span class="math inline">\(X_1 \otimes I \otimes I\)</span>)</strong>:
+<ul>
+<li><span class="math inline">\(|\psi'\rangle = X_1 |\psi\rangle_L = \alpha|100\rangle + \beta|011\rangle\)</span><br>
+</li>
+<li><span class="math inline">\(M_1\)</span> measurement: <span class="math inline">\(Z_1 Z_2 |100\rangle = (-1)|100\rangle\)</span>, <span class="math inline">\(Z_1 Z_2 |011\rangle = (-1)|011\rangle\)</span>. Eigenvalue <span class="math inline">\(-1\)</span>.<br>
+</li>
+<li><span class="math inline">\(M_2\)</span> measurement: <span class="math inline">\(Z_2 Z_3 |100\rangle = (+1)|100\rangle\)</span>, <span class="math inline">\(Z_2 Z_3 |011\rangle = (+1)|011\rangle\)</span>. Eigenvalue <span class="math inline">\(+1\)</span>.<br>
+</li>
+<li><strong>Syndrome: (-1, +1) <span class="math inline">\(\equiv\)</span> (1, 0)</strong><br>
+</li>
+</ul></li>
+<li><strong><span class="math inline">\(X_2\)</span> error</strong>:
+<ul>
+<li><span class="math inline">\(M_1\)</span> measurement: Eigenvalue <span class="math inline">\(-1\)</span>.<br>
+</li>
+<li><span class="math inline">\(M_2\)</span> measurement: Eigenvalue <span class="math inline">\(-1\)</span>.<br>
+</li>
+<li><strong>Syndrome: (-1, -1) <span class="math inline">\(\equiv\)</span> (1, 1)</strong><br>
+</li>
+</ul></li>
+</ul></li>
+<li><strong>Recovery</strong>:<br>
+| Syndrome | Measured eigenvalue (<span class="math inline">\(M_1, M_2\)</span>) | Detected error | Recovery operation |<br>
+| :— | :— | :— | :— |<br>
+| (0, 0) | (+1, +1) | No error | <span class="math inline">\(I\)</span> (do nothing) |<br>
+| (1, 0) | (-1, +1) | <span class="math inline">\(X_1\)</span> error | Apply <span class="math inline">\(X_1\)</span> |<br>
+| (1, 1) | (-1, -1) | <span class="math inline">\(X_2\)</span> error | Apply <span class="math inline">\(X_2\)</span> |<br>
+| (0, 1) | (+1, -1) | <span class="math inline">\(X_3\)</span> error | Apply <span class="math inline">\(X_3\)</span> |<br>
+</li>
+<li><strong>💡 Detailed Explanation (Why information is not collapsed)</strong><br>
+&gt; When measuring the syndrome <span class="math inline">\(M_1 = Z_1 Z_2\)</span>, we obtain only <strong>a single piece of information</strong>: “the eigenvalue is <span class="math inline">\(-1\)</span>” for the entire state <span class="math inline">\(\alpha|100\rangle + \beta|011\rangle\)</span>.<br>
+&gt; This measurement does <strong>not collapse</strong> <span class="math inline">\(|\psi'\rangle\)</span> into <span class="math inline">\(\alpha|100\rangle\)</span> <strong>or</strong> <span class="math inline">\(\beta|011\rangle\)</span>. This is because both terms (<span class="math inline">\(|100\rangle, |011\rangle\)</span>) have the <strong>same eigenvalue <span class="math inline">\(-1\)</span></strong> for <span class="math inline">\(M_1\)</span>, so their superposition is preserved after the measurement.<br>
+&gt; In other words, we have successfully extracted information about the error (<span class="math inline">\(X_1\)</span>) while keeping the information about <span class="math inline">\(\alpha, \beta\)</span> (the information we want to preserve) hidden.</li>
+</ul></li>
+</ul>
+</section>
+<section id="example-2-3-qubit-phase-flip-code-z-error-correction" class="level4">
+<h4 class="anchored" data-anchor-id="example-2-3-qubit-phase-flip-code-z-error-correction">Example 2: 3-qubit phase-flip code (<span class="math inline">\(Z\)</span> error correction)</h4>
+<ul>
+<li><strong>Goal</strong>: Corrects a 1-qubit <span class="math inline">\(Z\)</span> error.
+<ul>
+<li><strong>Core Trick</strong>: Uses the <span class="math inline">\(HXH=Z\)</span> relation from Chapter 2 of “Quantum Mechanics.” A <span class="math inline">\(Z\)</span> error is equivalent to an <span class="math inline">\(X\)</span> error in the Hadamard (<span class="math inline">\(H\)</span>) basis.<br>
+</li>
+<li><strong>Encoding</strong>: Apply <span class="math inline">\(H\)</span> to all qubits of the bit-flip code.
+<ul>
+<li><span class="math inline">\(|0\rangle_L = H^{\otimes 3}|000\rangle = |+++\rangle = \frac{1}{\sqrt{8}}(|0\rangle+|1\rangle)(|0\rangle+|1\rangle)(|0\rangle+|1\rangle)\)</span><br>
+</li>
+<li><span class="math inline">\(|1\rangle_L = H^{\otimes 3}|111\rangle = |---\rangle = \frac{1}{\sqrt{8}}(|0\rangle-|1\rangle)(|0\rangle-|1\rangle)(|0\rangle-|1\rangle)\)</span><br>
+</li>
+</ul></li>
+<li><strong>Error (<span class="math inline">\(Z_1\)</span>)</strong>: If a <span class="math inline">\(Z_1\)</span> error occurs, <span class="math inline">\(|\psi\rangle_L = \alpha|+++\rangle + \beta|---\rangle\)</span> becomes<br>
+<span class="math inline">\(|\psi'\rangle = Z_1(\alpha|+++\rangle + \beta|---\rangle) = \alpha(Z_1|{+}\rangle)|++\rangle + \beta(Z_1|{-}\rangle)|--\rangle\)</span><br>
+Since <span class="math inline">\(Z_1|{+}\rangle = |{-}\rangle\)</span> and <span class="math inline">\(Z_1|{-}\rangle = |{+}\rangle\)</span>,<br>
+<span class="math inline">\(|\psi'\rangle = \alpha|-++\rangle + \beta|+--\rangle\)</span>. (Same form as the <span class="math inline">\(X_1\)</span> error in the bit-flip code)<br>
+</li>
+<li><strong>Syndrome Operator</strong>: Just as <span class="math inline">\(Z_i Z_j\)</span> is used to detect <span class="math inline">\(X\)</span> errors, <span class="math inline">\(X_i X_j\)</span> is used to detect <span class="math inline">\(Z\)</span> errors.
+<ul>
+<li><span class="math inline">\(M_1 = X_1 X_2\)</span><br>
+</li>
+<li><span class="math inline">\(M_2 = X_2 X_3\)</span><br>
+</li>
+</ul></li>
+<li><strong>Recovery</strong>: Use the same syndrome table as for <span class="math inline">\(X\)</span> errors, but apply <span class="math inline">\(Z_k\)</span> instead of <span class="math inline">\(X_k\)</span> for the recovery operation.</li>
+</ul></li>
+</ul>
+</section>
+<section id="example-3-9-qubit-shor-code-corrects-all-single-qubit-errors" class="level4">
+<h4 class="anchored" data-anchor-id="example-3-9-qubit-shor-code-corrects-all-single-qubit-errors">Example 3: 9-qubit Shor code (Corrects all single-qubit errors)</h4>
+<ul>
+<li><strong>Objective</strong>: Corrects any error in <span class="math inline">\(X, Z, Y\)</span> that occurs in one of the 9 qubits.
+<ul>
+<li><strong>Encoding (Combination of Two Codes)</strong>:
+<ol type="1">
+<li><strong>Phase Protection (Outer Code)</strong>: First, encode 1 qubit into a 3-qubit phase flip code. <span class="math inline">\(|\psi\rangle = \alpha|0\rangle + \beta|1\rangle \to |\psi_{step1}\rangle = \alpha|+++\rangle + \beta|--- \rangle\)</span></li>
+<li><strong>Bit Protection (Inner Code)</strong>: Re-encode each of the above 3 qubits individually into a 3-qubit bit flip code. (Total <span class="math inline">\(3 \times 3 = 9\)</span> qubits) <span class="math inline">\(|+\rangle \to |+\rangle_L = \frac{1}{\sqrt{2}}(|000\rangle + |111\rangle)\)</span> <span class="math inline">\(|-\rangle \to |-\rangle_L = \frac{1}{\sqrt{2}}(|000\rangle - |111\rangle)\)</span></li>
+<li><strong>Final State (Very Complicated 9-Qubit Entangled State)</strong>: <span class="math inline">\(|0\rangle_L = \frac{1}{\sqrt{8}}(|000\rangle+|111\rangle)(|000\rangle+|111\rangle)(|000\rangle+|111\rangle)\)</span> <span class="math inline">\(|1\rangle_L = \frac{1}{\sqrt{8}}(|000\rangle-|111\rangle)(|000\rangle-|111\rangle)(|000\rangle-|111\rangle)\)</span></li>
+</ol></li>
+<li><strong>Syndrome Measurement</strong>:
+<ul>
+<li>Measure bit flip syndrome of type <span class="math inline">\(Z_i Z_{i+1}\)</span> within each block of 3 qubits (1-3, 4-6, 7-9). (Total of 6 measurements)</li>
+<li>Measure phase flip syndrome of type <span class="math inline">\(X_i X_j\)</span> between the 3 blocks. (Total of 2 measurements)</li>
+<li>With a total of 8 syndrome measurements, you can precisely identify where an <span class="math inline">\(X\)</span> or <span class="math inline">\(Z\)</span> error occurred among the 9 qubits.</li>
+</ul></li>
+<li><strong>💡 Detailed Explanation (What about Y errors?)</strong>: &gt; In Chapter 6 of “Quantum History”, we learned that <span class="math inline">\(Y = iXZ\)</span>. If a <span class="math inline">\(Y_1\)</span> error occurs, this is equivalent to an <span class="math inline">\(X_1\)</span> error and a <span class="math inline">\(Z_1\)</span> error occurring simultaneously on the first qubit. &gt; The Shor code detects the <span class="math inline">\(X_1\)</span> error via bit flip syndrome and detects the <span class="math inline">\(Z_1\)</span> error via phase flip syndrome. If both syndromes point to the first qubit, we apply the recovery operation <span class="math inline">\(Y_1 = iXZ\)</span> (or simply <span class="math inline">\(XZ\)</span>) to correct both errors at once. (The global phase <span class="math inline">\(i\)</span> can be ignored) &gt; This allows us to correct all single-qubit errors.</li>
+</ul></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="practice-problems" class="level3">
+<h3 class="anchored" data-anchor-id="practice-problems">4. Practice Problems</h3>
+<ol type="1">
+<li><strong>Syndrome Calculation</strong>: In the 3-qubit bit flip code, when an <span class="math inline">\(X_3\)</span> error occurs on the third qubit, calculate the eigenvalues of <span class="math inline">\(M_1 = Z_1 Z_2\)</span> and <span class="math inline">\(M_2 = Z_2 Z_3\)</span>.</li>
+<li><strong>Circuit Drawing</strong>: Draw the quantum circuit for measuring the syndrome <span class="math inline">\(M_1 = Z_1 Z_2\)</span> in the 3-qubit bit flip code using 2 CNOT gates and 1 ancilla qubit. (Hint: Use the ancilla qubit as the control)</li>
+<li><strong>Error Cross-talk</strong>: Assume the 3-qubit <strong>bit flip code</strong> (<span class="math inline">\(|000\rangle, |111\rangle\)</span>) experiences a <span class="math inline">\(Z_1\)</span> <strong>phase flip error</strong> instead of an <span class="math inline">\(X\)</span> error. Can the syndrome operators (<span class="math inline">\(M_1, M_2\)</span>) detect this error? Why or why not?</li>
+<li><strong>Shor Code Capacity</strong>: The 9-qubit Shor code uses <span class="math inline">\(n=9\)</span> physical qubits to protect <span class="math inline">\(k=1\)</span> logical qubit. When this code can correct <span class="math inline">\(t=1\)</span> single-qubit errors, what is the <span class="math inline">\((n, k, d)\)</span> parameter (where <span class="math inline">\(d=2t+1\)</span>) called? (Common sense question)</li>
+</ol>
+<hr>
+</section>
+<section id="explanation" class="level3">
+<h3 class="anchored" data-anchor-id="explanation">5. Explanation</h3>
+<ol type="1">
+<li><span class="math inline">\(|\psi'\rangle = X_3 |\psi\rangle_L = \alpha|001\rangle + \beta|110\rangle\)</span>.
+<ul>
+<li><span class="math inline">\(M_1 = Z_1 Z_2\)</span>: <span class="math inline">\(Z_1 Z_2 |001\rangle = (+1)|001\rangle\)</span>, <span class="math inline">\(Z_1 Z_2 |110\rangle = (+1)|110\rangle\)</span>. eigenvalue <strong>+1</strong>.</li>
+<li><span class="math inline">\(M_2 = Z_2 Z_3\)</span>: <span class="math inline">\(Z_2 Z_3 |001\rangle = (-1)|001\rangle\)</span>, <span class="math inline">\(Z_2 Z_3 |110\rangle = (-1)|110\rangle\)</span>. eigenvalue <strong>-1</strong>.</li>
+<li>Syndrome: (+1, -1) <span class="math inline">\(\equiv\)</span> (0, 1). (Matches the table in Example 1)</li>
+</ul></li>
+<li>Prepare the ancilla qubit as <span class="math inline">\(|0\rangle_a\)</span> and apply the H gate <span class="math inline">\(\to |+\rangle_a\)</span>. <span class="math inline">\(|0\rangle_a \to [H] \to \bullet (\text{control}) \to \bullet (\text{control}) \to [H] \to \text{measurement}\)</span> <span class="math inline">\(\quad \quad \quad \quad \quad | \quad \quad \quad \quad |\)</span> <span class="math inline">\(|q_1\rangle \to \quad \quad \oplus (\text{target}) \quad \quad\)</span> <span class="math inline">\(|q_2\rangle \to \quad \quad \quad \quad \quad \oplus (\text{target})\)</span> <em>(Revised)</em> Measuring the <span class="math inline">\(Z\)</span> operator has the opposite direction of CNOT. <span class="math inline">\(|0\rangle_a \to [H] \to \text{CNOT(control:q1, target:a)} \to \text{CNOT(control:q2, target:a)} \to [H] \to \text{measurement}\)</span> <em>(Revised again)</em> Measuring <span class="math inline">\(Z_1 Z_2\)</span> is simpler. <span class="math inline">\(|0\rangle_a \to \text{CNOT(control:q1, target:a)} \to \text{CNOT(control:q2, target:a)} \to \text{measurement}\)</span> (No H gate) Prepare the ancilla qubit as <span class="math inline">\(|0\rangle\)</span>. CNOT(1→a) <span class="math inline">\(\to\)</span> CNOT(2→a) <span class="math inline">\(\to\)</span> measure the ancilla qubit. If the measurement result is ‘1’, it means eigenvalue -1; if ‘0’, it means +1.</li>
+<li><span class="math inline">\(|\psi'\rangle = Z_1 |\psi\rangle_L = Z_1(\alpha|000\rangle + \beta|111\rangle) = \alpha|000\rangle - \beta|111\rangle\)</span>.
+<ul>
+<li><span class="math inline">\(M_1 = Z_1 Z_2\)</span>: <span class="math inline">\(Z_1 Z_2(\alpha|000\rangle - \beta|111\rangle) = \alpha(+1)|000\rangle - \beta(+1)|111\rangle = +1 |\psi'\rangle\)</span>.</li>
+<li><span class="math inline">\(M_2 = Z_2 Z_3\)</span>: <span class="math inline">\(Z_2 Z_3(\alpha|000\rangle - \beta|111\rangle) = \alpha(+1)|000\rangle - \beta(+1)|111\rangle = +1 |\psi'\rangle\)</span>.</li>
+<li>The syndrome is (0, 0). <span class="math inline">\(Z\)</span> error is <strong>not detected</strong>. The bit-flip code is specialized only for <span class="math inline">\(X\)</span> errors and is completely vulnerable to <span class="math inline">\(Z\)</span> errors.</li>
+</ul></li>
+<li><span class="math inline">\(n=9\)</span> (number of physical qubits), <span class="math inline">\(k=1\)</span> (number of logical qubits), <span class="math inline">\(t=1\)</span> (number of correctable errors). The ‘distance’ <span class="math inline">\(d\)</span> of an error code is defined as <span class="math inline">\(d=2t+1\)</span>. Since <span class="math inline">\(t=1\)</span>, <span class="math inline">\(d=3\)</span>. It is denoted as <span class="math inline">\([[n, k, d]]\)</span> code, and the Shor code is <strong>[[9, 1, 3]] code</strong>.</li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

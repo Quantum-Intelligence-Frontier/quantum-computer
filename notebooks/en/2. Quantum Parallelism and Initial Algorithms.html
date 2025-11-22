@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>quantum-parallelism-and-initial-algorithms – Quantum Information &amp; Computing</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-f507c7d0488cb7630e20aad62ad8c2aa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>window.MathJax = {loader: {load: ['[tex]/boldsymbol']},tex: {packages: {'[+]': ['boldsymbol']}}};</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar docked">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/en/1. Principles of Quantum Computation.html">Chapters</a></li><li class="breadcrumb-item"><a href="../../notebooks/en/2. Quantum Parallelism and Initial Algorithms.html">2. Quantum Parallelism and Initial Algorithms</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">English</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index_en.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">English</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">한국어</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/0. Table of Contents.ipynb" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Table of Contents</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Chapters</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/1. Principles of Quantum Computation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Principles of Quantum Computation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/2. Quantum Parallelism and Initial Algorithms.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2. Quantum Parallelism and Initial Algorithms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/3. Quantum Fourier Transform and Phase Estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Quantum Fourier Transform and Phase Estimation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/4. Shor's prime factorization algorithm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Shor’s Prime Factorization Algorithm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/5. Grover's search algorithm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Grover’s Search Algorithm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/6. Foundations and Modeling of Quantum Errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Foundations and Modeling of Quantum Errors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/7. Quantum Error Correction Code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Quantum Error Correction Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/8. Stabilizer Code and Surface Code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8. Stabilizer Code and Surface Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/9. Conditions for Quantum Hardware.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. Conditions for Quantum Hardware</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/10. Major Qubit Platforms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10. Major Qubit Platforms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/en/Appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#chapter-2.-quantum-parallelism-and-early-algorithms" id="toc-chapter-2.-quantum-parallelism-and-early-algorithms" class="nav-link active" data-scroll-target="#chapter-2.-quantum-parallelism-and-early-algorithms">Chapter 2. Quantum Parallelism and Early Algorithms</a>
+  <ul class="collapse">
+  <li><a href="#fundamental-concepts" id="toc-fundamental-concepts" class="nav-link" data-scroll-target="#fundamental-concepts">1. Fundamental Concepts</a></li>
+  <li><a href="#symbols-and-key-equations" id="toc-symbols-and-key-equations" class="nav-link" data-scroll-target="#symbols-and-key-equations">2. Symbols and Key Equations</a></li>
+  <li><a href="#easy-examples-examples-with-deeper-insight" id="toc-easy-examples-examples-with-deeper-insight" class="nav-link" data-scroll-target="#easy-examples-examples-with-deeper-insight">3. Easy Examples (Examples with Deeper Insight)</a></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">4. Practice Problems</a></li>
+  <li><a href="#solutions" id="toc-solutions" class="nav-link" data-scroll-target="#solutions">5. Solutions</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/en/1. Principles of Quantum Computation.html">Chapters</a></li><li class="breadcrumb-item"><a href="../../notebooks/en/2. Quantum Parallelism and Initial Algorithms.html">2. Quantum Parallelism and Initial Algorithms</a></li></ol></nav></header>
+
+
+
+
+<hr style="border-top: 3px double \#333;">
+<section id="chapter-2.-quantum-parallelism-and-early-algorithms" class="level1">
+<h1>Chapter 2. Quantum Parallelism and Early Algorithms</h1>
+<p>In Chapter 1, we learned the Hadamard (H) gate that creates qubit superposition and the CNOT gate that creates entanglement. The remarkable power of quantum algorithms comes from combining these two concepts, <strong>superposition</strong> and <strong>interference</strong>.</p>
+<p>In this chapter, we learn the principle of <strong>quantum parallelism</strong>, which allows quantum computers to compute numerous input values simultaneously with a single operation. We also explore the first algorithms that are clearly faster than classical computers—<strong>Deutsch-Jozsa</strong> and <strong>Simon</strong> algorithms—using this parallelism. These algorithms are not useful in their own right, but serve as key demonstrations of how quantum computers operate differently from classical computers.</p>
+<hr>
+<section id="fundamental-concepts" class="level3">
+<h3 class="anchored" data-anchor-id="fundamental-concepts">1. Fundamental Concepts</h3>
+<ul>
+<li><p><strong>Quantum Parallelism</strong>: When <span class="math inline">\(n\)</span> qubits pass through the Hadamard (H) gate, they enter a state where all <span class="math inline">\(2^n\)</span> possible input states (<span class="math inline">\(|00\dots 0\rangle\)</span> to <span class="math inline">\(|11\dots 1\rangle\)</span>) are <strong>uniformly superposed</strong>. <span class="math display">\[H^{\otimes n}|0\rangle^{\otimes n} = \frac{1}{\sqrt{2^n}}\sum_{x=0}^{2^n-1} |x\rangle\]</span> If this superposed state undergoes a single application of a quantum operation (<span class="math inline">\(U_f\)</span>) that computes the function <span class="math inline">\(f(x)\)</span>, all <span class="math inline">\(2^n\)</span> values of <span class="math inline">\(f(x)\)</span> are <strong>computed simultaneously and in parallel</strong>, stored in the state.</p></li>
+<li><p><strong>Function Evaluation &amp; Oracle</strong>: A quantum circuit that computes a classical function <span class="math inline">\(f(x)\)</span> is called an <strong>Oracle</strong> or black box (<span class="math inline">\(U_f\)</span>). Rather than transforming the input <span class="math inline">\(|x\rangle\)</span> into <span class="math inline">\(|f(x)\rangle\)</span>, the oracle adds the value to a <strong>separate output register</strong> (to maintain unitary properties). <span class="math display">\[U_f : |x\rangle |y\rangle \mapsto |x\rangle |y \oplus f(x)\rangle\]</span> (Here, <span class="math inline">\(\oplus\)</span> denotes XOR, i.e., addition modulo 2.)</p></li>
+<li><p><strong>Phase Kickback</strong>: A key technique for reading out the results of quantum parallelism. If the output register is prepared in the state <span class="math inline">\(|-\rangle = \frac{|0\rangle-|1\rangle}{\sqrt{2}}\)</span>, the value of <span class="math inline">\(f(x)\)</span> returns to the <strong>phase of the input register</strong> rather than the output register. <span class="math display">\[U_f |x\rangle |-\rangle = (-1)^{f(x)} |x\rangle |-\rangle\]</span></p>
+<blockquote class="blockquote">
+<strong>Detailed Explanation: Why does Phase Kickback occur?</strong> Assume <span class="math inline">\(f(x)\)</span> is either 0 or 1.
+<ul>
+<li><strong>If <span class="math inline">\(f(x)=0\)</span></strong>: <span class="math inline">\(U_f |x\rangle |-\rangle = |x\rangle |y \oplus 0\rangle = |x\rangle |y\rangle\)</span>. <span class="math inline">\(|-\rangle = \frac{|0\rangle-|1\rangle}{\sqrt{2}} \implies \frac{|0\oplus 0\rangle - |1\oplus 0\rangle}{\sqrt{2}} = \frac{|0\rangle - |1\rangle}{\sqrt{2}} = |-\rangle\)</span>. <strong>Result</strong>: <span class="math inline">\(|x\rangle |-\rangle \to |x\rangle |-\rangle\)</span>. (No change <span class="math inline">\(\implies (-1)^0\)</span> multiplication)</li>
+<li><strong>If <span class="math inline">\(f(x)=1\)</span></strong>: <span class="math inline">\(U_f |x\rangle |-\rangle = |x\rangle |y \oplus 1\rangle\)</span>. <span class="math inline">\(|-\rangle = \frac{|0\rangle-|1\rangle}{\sqrt{2}} \implies \frac{|0\oplus 1\rangle - |1\oplus 1\rangle}{\sqrt{2}} = \frac{|1\rangle - |0\rangle}{\sqrt{2}} = -|-\rangle\)</span>. <strong>Result</strong>: <span class="math inline">\(|x\rangle |-\rangle \to -|x\rangle |-\rangle\)</span>. (Global phase flip <span class="math inline">\(\implies (-1)^1\)</span> multiplication)</li>
+</ul>
+</blockquote>
+<blockquote class="blockquote">
+<p>Through this trick, the value of <span class="math inline">\(f(x)\)</span> is ‘displayed’ in the coefficient of <span class="math inline">\(|x\rangle\)</span>.</p>
+</blockquote></li>
+<li><p><strong>Deutsch-Jozsa Problem</strong>: Given an <span class="math inline">\(n\)</span>-bit input, 1-bit output function <span class="math inline">\(f: \{0,1\}^n \to \{0,1\}\)</span> that is guaranteed to be <strong>constant</strong> (all <span class="math inline">\(x\)</span> have the same <span class="math inline">\(f(x)\)</span>, either 0 or 1) or <strong>balanced</strong> (exactly half of all <span class="math inline">\(x\)</span> have <span class="math inline">\(f(x)=0\)</span>, and the other half have <span class="math inline">\(f(x)=1\)</span>), the problem is to determine whether the function is constant or balanced with only one oracle call. (Classically, <span class="math inline">\(2^{n-1}+1\)</span> calls are required in the worst case)</p></li>
+</ul>
+<hr>
+</section>
+<section id="symbols-and-key-equations" class="level3">
+<h3 class="anchored" data-anchor-id="symbols-and-key-equations">2. Symbols and Key Equations</h3>
+<ul>
+<li><p><strong>N-qubit Hadamard Transform</strong>: <span class="math display">\[H^{\otimes n} |0\rangle^{\otimes n} = \frac{1}{\sqrt{2^n}}\sum_{x=0}^{2^n-1} |x\rangle\]</span></p></li>
+<li><p><strong>Oracle <span class="math inline">\(U_f\)</span> (Standard Oracle)</strong>: <span class="math display">\[U_f |x, y\rangle = |x, y \oplus f(x)\rangle\]</span></p></li>
+<li><p><strong>Phase Oracle</strong> (Equivalent expression of <span class="math inline">\(U_f\)</span> using phase kick-back): <span class="math display">\[U_f \left( \frac{1}{\sqrt{2^n}}\sum_{x} |x\rangle \right) |-\rangle = \left( \frac{1}{\sqrt{2^n}}\sum_{x} (-1)^{f(x)} |x\rangle \right) |-\rangle\]</span></p></li>
+<li><p><strong>Final State of the Deutsch-Jozsa Algorithm</strong>: After applying the algorithm (H <span class="math inline">\(\to U_f \to\)</span> H), the final state <span class="math inline">\(|\psi_f\rangle\)</span> of the input register is as follows: <span class="math display">\[|\psi_f\rangle = \frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^n-1} \left[ \frac{1}{\sqrt{2^n}}\sum_{x=0}^{2^n-1} (-1)^{f(x) \oplus x \cdot y} \right] |y\rangle\]</span> (Here, <span class="math inline">\(x \cdot y\)</span> is the bitwise dot product.)</p></li>
+</ul>
+<hr>
+</section>
+<section id="easy-examples-examples-with-deeper-insight" class="level3">
+<h3 class="anchored" data-anchor-id="easy-examples-examples-with-deeper-insight">3. Easy Examples (Examples with Deeper Insight)</h3>
+<section id="example-1-deutsch-algorithm-n1" class="level4">
+<h4 class="anchored" data-anchor-id="example-1-deutsch-algorithm-n1">Example 1: Deutsch Algorithm (n=1)</h4>
+<ul>
+<li><p><strong>Problem</strong>: <span class="math inline">\(f: \{0,1\} \to \{0,1\}\)</span> (1-bit function) is constant (<span class="math inline">\(f(0)=f(1)\)</span>) or balanced (<span class="math inline">\(f(0)\neq f(1)\)</span>) determine with a single oracle call.</p>
+<ul>
+<li><p><strong>Circuit</strong>: <span class="math inline">\(|0\rangle \longrightarrow [H] \longrightarrow |\quad| \longrightarrow [H] \longrightarrow \text{measurement}\)</span> <span class="math inline">\(|1\rangle \longrightarrow [H] \longrightarrow |U_f| \longrightarrow [ ] \longrightarrow\)</span></p></li>
+<li><p><strong>Calculation (Step-by-step)</strong>:</p>
+<ol type="1">
+<li><strong>Initial State</strong>: <span class="math inline">\(|\psi_0\rangle = |01\rangle\)</span></li>
+<li><strong>H Gate Application</strong>: <span class="math inline">\(|\psi_1\rangle = (H|0\rangle) \otimes (H|1\rangle) = |+\rangle \otimes |-\rangle = \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle) \otimes \frac{1}{\sqrt{2}}(|0\rangle - |1\rangle)\)</span> <span class="math inline">\(= \frac{1}{2}(|0\rangle(|0\rangle-|1\rangle) + |1\rangle(|0\rangle-|1\rangle))\)</span></li>
+<li><strong>Oracle <span class="math inline">\(U_f\)</span> Application (Phase Kickback)</strong>: <span class="math inline">\(|\psi_2\rangle = \frac{1}{\sqrt{2}} \left( (-1)^{f(0)}|0\rangle + (-1)^{f(1)}|1\rangle \right) \otimes |-\rangle\)</span></li>
+<li><strong>Last H Gate Application (Only on Input Register)</strong>: <span class="math inline">\(|\psi_3\rangle = \frac{1}{\sqrt{2}} \left( (-1)^{f(0)}H|0\rangle + (-1)^{f(1)}H|1\rangle \right) \otimes |-\rangle\)</span> <span class="math inline">\(= \frac{1}{\sqrt{2}} \left( (-1)^{f(0)}\frac{|0\rangle+|1\rangle}{\sqrt{2}} + (-1)^{f(1)}\frac{|0\rangle-|1\rangle}{\sqrt{2}} \right) \otimes |-\rangle\)</span> <span class="math inline">\(= \frac{1}{2} \left( [(-1)^{f(0)} + (-1)^{f(1)}] |0\rangle + [(-1)^{f(0)} - (-1)^{f(1)}] |1\rangle \right) \otimes |-\rangle\)</span></li>
+<li><strong>Measurement (First Qubit)</strong>:</li>
+</ol></li>
+<li><p><strong>💡 Detailed Explanation (Case Analysis)</strong>:</p>
+<blockquote class="blockquote">
+<ul>
+<li><strong>Case 1: <span class="math inline">\(f\)</span> is Constant</strong> Since <span class="math inline">\(f(0) = f(1)\)</span>, <span class="math inline">\((-1)^{f(0)} = (-1)^{f(1)}\)</span>. <span class="math inline">\(|\psi_3\rangle = \frac{1}{2} ( [\pm 2] |0\rangle + [0] |1\rangle ) \otimes |-\rangle = \pm |0\rangle \otimes |-\rangle\)</span>. Measuring the first qubit always yields <strong><span class="math inline">\(|0\rangle\)</span></strong>.</li>
+</ul>
+</blockquote>
+<blockquote class="blockquote">
+<ul>
+<li><strong>Case 2: <span class="math inline">\(f\)</span> is Balanced</strong> Since <span class="math inline">\(f(0) \neq f(1)\)</span>, <span class="math inline">\((-1)^{f(0)} = -(-1)^{f(1)}\)</span>. <span class="math inline">\(|\psi_3\rangle = \frac{1}{2} ( [0] |0\rangle + [\pm 2] |1\rangle ) \otimes |-\rangle = \pm |1\rangle \otimes |-\rangle\)</span>. Measuring the first qubit always yields <strong><span class="math inline">\(|1\rangle\)</span></strong>. <strong>Conclusion</strong>: We calculated <span class="math inline">\(2^n=2\)</span> values of <span class="math inline">\(f(x)\)</span> with a single oracle call (parallelism) and then converged to a single answer of <span class="math inline">\(|0\rangle\)</span> or <span class="math inline">\(|1\rangle\)</span> through <strong>interference</strong> using the H gate.</li>
+</ul>
+</blockquote></li>
+</ul></li>
+</ul>
+</section>
+<section id="example-2-deutsch-jozsa-algorithm-n-bit" class="level4">
+<h4 class="anchored" data-anchor-id="example-2-deutsch-jozsa-algorithm-n-bit">Example 2: Deutsch-Jozsa Algorithm (n-bit)</h4>
+<ul>
+<li><p><strong>Situation</strong>: When the n-bit function <span class="math inline">\(f\)</span> is constant or balanced, apply <span class="math inline">\(n\)</span> H gates <span class="math inline">\(\to U_f \to n\)</span> H gates.</p></li>
+<li><p><strong>Final State Analysis</strong>: <span class="math inline">\(|\psi_f\rangle = \frac{1}{\sqrt{2^n}}\sum_{y} \left[ \frac{1}{\sqrt{2^n}}\sum_{x} (-1)^{f(x) \oplus x \cdot y} \right] |y\rangle\)</span> We measure the <strong>entire input register</strong>, not the first qubit.</p></li>
+<li><p><strong>Measurement Result (Amplitude of <span class="math inline">\(y=|00\dots 0\rangle\)</span> state)</strong>: If <span class="math inline">\(y=0\)</span>, then <span class="math inline">\(x \cdot y = 0\)</span>. The amplitude <span class="math inline">\(C_0\)</span> of the <span class="math inline">\(y=0\)</span> state (<span class="math inline">\(|0\rangle^{\otimes n}\)</span>) is <span class="math inline">\(C_0 = \frac{1}{2^n} \sum_{x} (-1)^{f(x)}\)</span></p></li>
+<li><p><strong>💡 Detailed Explanation (Case Analysis)</strong>:</p>
+<blockquote class="blockquote">
+<ul>
+<li><strong>Case 1: <span class="math inline">\(f\)</span> is Constant</strong> All <span class="math inline">\(f(x)\)</span> are the same, either 0 or 1. <span class="math inline">\(C_0 = \frac{1}{2^n} \sum_{x} (\pm 1) = \frac{1}{2^n} (2^n \cdot (\pm 1)) = \pm 1\)</span>. The probability <span class="math inline">\(P_0 = |C_0|^2 = 1\)</span> of measuring the <span class="math inline">\(|0\rangle^{\otimes n}\)</span> state. The measurement result is <strong>always <span class="math inline">\(|00\dots 0\rangle\)</span></strong>.</li>
+</ul>
+</blockquote>
+<blockquote class="blockquote">
+<ul>
+<li><strong>Case 2: <span class="math inline">\(f\)</span> is Balanced</strong> There are <span class="math inline">\(2^{n-1}\)</span> values of <span class="math inline">\(x\)</span> where <span class="math inline">\(f(x)=0\)</span> and <span class="math inline">\(2^{n-1}\)</span> values where <span class="math inline">\(f(x)=1\)</span>. <span class="math inline">\(C_0 = \frac{1}{2^n} ( (2^{n-1} \cdot 1) + (2^{n-1} \cdot (-1)) ) = 0\)</span>. The probability <span class="math inline">\(P_0 = |C_0|^2 = 0\)</span> of measuring the <span class="math inline">\(|0\rangle^{\otimes n}\)</span> state. The measurement result is <strong>never <span class="math inline">\(|00\dots 0\rangle\)</span></strong> (a different state appears).</li>
+</ul>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Conclusion</strong>: By performing a single measurement, if the result is <span class="math inline">\(|00\dots 0\rangle\)</span>, the function is constant; otherwise, it is balanced. We solved a task that classically requires <span class="math inline">\(2^{n-1}+1\)</span> operations in just one step.</p>
+</blockquote></li>
+</ul>
+</section>
+<section id="example-3-simons-algorithm" class="level4">
+<h4 class="anchored" data-anchor-id="example-3-simons-algorithm">Example 3: Simon’s Algorithm</h4>
+<ul>
+<li><strong>Problem</strong>: The <span class="math inline">\(n\)</span>-bit function <span class="math inline">\(f(x)\)</span> satisfies <span class="math inline">\(f(x) = f(y) \iff y = x \oplus s\)</span> (XOR relation) for some hidden bitstring <span class="math inline">\(s \neq 0\)</span>. Find <span class="math inline">\(s\)</span>.
+<ul>
+<li><p><strong>Algorithm</strong>: Similar to Deutsch-Jozsa, apply <span class="math inline">\(H \to U_f \to H\)</span>.</p></li>
+<li><p><strong>Core Result</strong>: The measured bitstring <span class="math inline">\(y\)</span> always satisfies <span class="math inline">\(s \cdot y = 0 \pmod 2\)</span> (orthogonal to the hidden <span class="math inline">\(s\)</span>).</p></li>
+<li><p><strong>💡 Detailed Explanation (Inspiration from Shor’s Algorithm)</strong>:</p>
+<blockquote class="blockquote">
+<p>Classically, finding <span class="math inline">\(s\)</span> requires randomly sampling <span class="math inline">\(x\)</span> and finding pairs with equal <span class="math inline">\(f(x)\)</span>, taking exponential time. A quantum computer repeats the <span class="math inline">\(H \to U_f \to H\)</span> process <span class="math inline">\(n-1\)</span> times, obtaining <span class="math inline">\(n-1\)</span> independent <span class="math inline">\(y_k\)</span> values satisfying <span class="math inline">\(s \cdot y_1 = 0, s \cdot y_2 = 0, \dots, s \cdot y_{n-1} = 0\)</span>. This is equivalent to solving <span class="math inline">\(n-1\)</span> linear equations for <span class="math inline">\(s\)</span>, uniquely determining <span class="math inline">\(s\)</span> (classical post-processing). Simon’s algorithm addresses a more practical problem (period finding) than Deutsch-Jozsa, directly inspiring the <strong>Shor’s factorization algorithm</strong> to be learned in Chapter 4.</p>
+</blockquote></li>
+</ul></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="practice-problems" class="level3">
+<h3 class="anchored" data-anchor-id="practice-problems">4. Practice Problems</h3>
+<ol type="1">
+<li><strong>Phase Kickback Proof</strong>: Compute <span class="math inline">\(U_f |x\rangle |+\rangle\)</span> (<span class="math inline">\(|+\rangle = \frac{|0\rangle+|1\rangle}{\sqrt{2}}\)</span>) and show that phase kickback does not occur in this case.</li>
+<li><strong>Deutsch Algorithm (Manual Calculation)</strong>: When <span class="math inline">\(f(x)\)</span> is constant (<span class="math inline">\(f(0)=1, f(1)=1\)</span>), step-by-step compute <span class="math inline">\(|\psi_3\rangle\)</span> from Example 1 to confirm that the final state is <span class="math inline">\(|0\rangle\)</span>.</li>
+<li><strong>Oracle Design (n=2)</strong>: There is a function <span class="math inline">\(f(x_1 x_0) = x_1\)</span> (returning only the first bit of a 2-bit input). Draw a circuit using basic gates like CNOT to implement the oracle <span class="math inline">\(U_f\)</span>.</li>
+<li><strong>Simon’s Algorithm (n=2)</strong>: Assume <span class="math inline">\(n=2\)</span> and the hidden <span class="math inline">\(s=11\)</span> (i.e., <span class="math inline">\(f(00)=f(11), f(01)=f(10)\)</span>). What <span class="math inline">\(y\)</span> values can be measured after one run of the algorithm, and why?</li>
+</ol>
+<hr>
+</section>
+<section id="solutions" class="level3">
+<h3 class="anchored" data-anchor-id="solutions">5. Solutions</h3>
+<ol type="1">
+<li><span class="math inline">\(U_f |x\rangle |+\rangle = |x\rangle |y \oplus f(x)\rangle\)</span>.
+<ul>
+<li><span class="math inline">\(f(x)=0\)</span>: <span class="math inline">\(|x\rangle \frac{|0\oplus 0\rangle + |1\oplus 0\rangle}{\sqrt{2}} = |x\rangle |+\rangle\)</span>.</li>
+<li><span class="math inline">\(f(x)=1\)</span>: <span class="math inline">\(|x\rangle \frac{|0\oplus 1\rangle + |1\oplus 1\rangle}{\sqrt{2}} = |x\rangle \frac{|1\rangle + |0\rangle}{\sqrt{2}} = |x\rangle |+\rangle\)</span>. In both cases, the same <span class="math inline">\(|x\rangle |+\rangle\)</span> is obtained. The phase is not inverted.</li>
+</ul></li>
+<li><span class="math inline">\(f(0)=1, f(1)=1 \implies (-1)^{f(0)}=-1, (-1)^{f(1)}=-1\)</span>. <span class="math inline">\(|\psi_3\rangle = \frac{1}{2} ( [(-1) + (-1)] |0\rangle + [(-1) - (-1)] |1\rangle ) \otimes |-\rangle\)</span> <span class="math inline">\(= \frac{1}{2} ( [-2] |0\rangle + [0] |1\rangle ) \otimes |-\rangle = -|0\rangle \otimes |-\rangle\)</span>. When measuring the first qubit (ignoring the global phase), <span class="math inline">\(|0\rangle\)</span> is obtained with 100% probability.</li>
+<li>Input <span class="math inline">\(|x_1 x_0\rangle\)</span>, output <span class="math inline">\(|y\rangle\)</span>. <span class="math inline">\(U_f |x_1 x_0, y\rangle = |x_1 x_0, y \oplus x_1\rangle\)</span>. This is a CNOT gate where <span class="math inline">\(x_1\)</span> is the control qubit and <span class="math inline">\(y\)</span> is the target qubit. <span class="math inline">\(x_0\)</span> is not connected to any gate. Circuit: <span class="math inline">\(x_1 \to \bullet \to\)</span> <span class="math inline">\(x_0 \to \text{----} \to\)</span> <span class="math inline">\(y \to \oplus \to\)</span></li>
+<li>The measurement result <span class="math inline">\(y=y_1 y_0\)</span> must satisfy <span class="math inline">\(s \cdot y = 0 \pmod 2\)</span>. Since <span class="math inline">\(s=11\)</span>, <span class="math inline">\(s \cdot y = (1 \cdot y_1) \oplus (1 \cdot y_0) = y_1 \oplus y_0 = 0 \pmod 2\)</span>. When <span class="math inline">\(y_1 \oplus y_0 = 0\)</span>, this means <span class="math inline">\(y_1 = y_0\)</span>, i.e., <span class="math inline">\(y=00\)</span> or <span class="math inline">\(y=11\)</span>. Therefore, the only possible measurement results are <span class="math inline">\(|00\rangle\)</span> or <span class="math inline">\(|11\rangle\)</span>.</li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
